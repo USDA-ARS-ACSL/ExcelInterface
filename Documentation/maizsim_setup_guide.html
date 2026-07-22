@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Soo-Hyung Kim" />
+  <title>Running MaizSim with the ExcelInterface</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+max-width: 900px;
+margin: 2rem auto;
+padding: 0 1.5rem;
+line-height: 1.6;
+color: #1a1a1a;
+}
+h1, h2, h3 { line-height: 1.3; }
+h1 { border-bottom: 2px solid #eee; padding-bottom: 0.3em; }
+h2 { border-bottom: 1px solid #eee; padding-bottom: 0.2em; margin-top: 2em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
+th { background: #f6f6f6; }
+code { background: #f4f4f4; padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.9em; }
+pre { background: #f4f4f4; padding: 1em; border-radius: 5px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote, .callout-note, .callout-tip {
+border-left: 4px solid #4a90d9;
+background: #f0f6fc;
+padding: 0.8em 1.2em;
+margin: 1.2em 0;
+border-radius: 3px;
+}
+#TOC { background: #fafafa; border: 1px solid #eee; padding: 1em 1.5em; border-radius: 5px; margin-bottom: 2em; }
+a { color: #2563eb; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Running MaizSim with the ExcelInterface</h1>
+<p class="subtitle">Setup and batch-processing guide for Windows</p>
+<p class="author">Soo-Hyung Kim</p>
+<p class="date">today</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#overview" id="toc-overview"><span class="toc-section-number">1</span> Overview</a>
+<ul>
+<li><a href="#workflow-and-file-relationships" id="toc-workflow-and-file-relationships"><span class="toc-section-number">1.1</span> Workflow and file
+relationships</a></li>
+<li><a href="#system-requirements" id="toc-system-requirements"><span class="toc-section-number">1.2</span> System requirements</a></li>
+<li><a href="#quick-start" id="toc-quick-start"><span class="toc-section-number">1.3</span> Quick start</a></li>
+</ul></li>
+<li><a href="#part-1-prepare-simulation-scenarios-with-excelinterface" id="toc-part-1-prepare-simulation-scenarios-with-excelinterface"><span class="toc-section-number">2</span> Part 1: Prepare simulation scenarios
+with ExcelInterface</a>
+<ul>
+<li><a href="#install-the-tool" id="toc-install-the-tool"><span class="toc-section-number">2.1</span> Install the tool</a>
+<ul>
+<li><a href="#get-the-files" id="toc-get-the-files"><span class="toc-section-number">2.1.1</span> Get the files</a></li>
+<li><a href="#enable-the-developer-tab-and-macros" id="toc-enable-the-developer-tab-and-macros"><span class="toc-section-number">2.1.2</span> Enable the Developer tab and
+macros</a></li>
+<li><a href="#dispersivity-texture-class-dll-path-optional" id="toc-dispersivity-texture-class-dll-path-optional"><span class="toc-section-number">2.1.3</span> Dispersivity / texture-class DLL
+path (optional)</a></li>
+</ul></li>
+<li><a href="#workbook-structure" id="toc-workbook-structure"><span class="toc-section-number">2.2</span> Workbook structure</a>
+<ul>
+<li><a href="#sheets-and-how-they-link" id="toc-sheets-and-how-they-link"><span class="toc-section-number">2.2.1</span> Sheets and how they
+link</a></li>
+<li><a href="#the-interface-sheet-tool-workbook" id="toc-the-interface-sheet-tool-workbook"><span class="toc-section-number">2.2.2</span> The Interface sheet (tool
+workbook)</a></li>
+<li><a href="#two-rules-that-determine-whether-any-of-this-works" id="toc-two-rules-that-determine-whether-any-of-this-works"><span class="toc-section-number">2.2.3</span> Two rules that determine whether
+any of this works</a></li>
+<li><a href="#vba-modules" id="toc-vba-modules"><span class="toc-section-number">2.2.4</span> VBA modules</a></li>
+</ul></li>
+<li><a href="#populate-one-row-per-simulation" id="toc-populate-one-row-per-simulation"><span class="toc-section-number">2.3</span> Populate one row per
+simulation</a></li>
+<li><a href="#select-ids-and-run-the-macros" id="toc-select-ids-and-run-the-macros"><span class="toc-section-number">2.4</span> Select IDs and run the
+macros</a></li>
+<li><a href="#weather-csv-format" id="toc-weather-csv-format"><span class="toc-section-number">2.5</span> Weather CSV format</a></li>
+</ul></li>
+<li><a href="#part-2-create-soil-grids-and-other-files-needed-for-each-simulation" id="toc-part-2-create-soil-grids-and-other-files-needed-for-each-simulation"><span class="toc-section-number">3</span> Part 2: Create soil grids and other
+files needed for each simulation</a>
+<ul>
+<li><a href="#batch-build-the-grid-and-soil-files" id="toc-batch-build-the-grid-and-soil-files"><span class="toc-section-number">3.1</span> Batch-build the grid and soil
+files</a></li>
+</ul></li>
+<li><a href="#part-3-run-the-simulations" id="toc-part-3-run-the-simulations"><span class="toc-section-number">4</span> Part 3: Run the simulations</a>
+<ul>
+<li><a href="#single-simulation-quick-reference" id="toc-single-simulation-quick-reference"><span class="toc-section-number">4.1</span> Single-simulation quick
+reference</a></li>
+<li><a href="#batch-run-the-model" id="toc-batch-run-the-model"><span class="toc-section-number">4.2</span> Batch-run the model</a></li>
+<li><a href="#collect-outputs" id="toc-collect-outputs"><span class="toc-section-number">4.3</span> Collect outputs</a></li>
+<li><a href="#confirm-it-actually-ran-a-worked-example" id="toc-confirm-it-actually-ran-a-worked-example"><span class="toc-section-number">4.4</span> Confirm it actually ran: a worked
+example</a></li>
+<li><a href="#does-the-model-print-anything" id="toc-does-the-model-print-anything"><span class="toc-section-number">4.5</span> Does the model print
+anything?</a></li>
+</ul></li>
+<li><a href="#version-notes" id="toc-version-notes"><span class="toc-section-number">5</span> Version notes</a></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting"><span class="toc-section-number">6</span> Troubleshooting</a></li>
+<li><a href="#variable-reference" id="toc-variable-reference"><span class="toc-section-number">7</span> Variable reference</a>
+<ul>
+<li><a href="#crops-sheet" id="toc-crops-sheet"><span class="toc-section-number">7.1</span> Crops sheet</a></li>
+<li><a href="#cultivar-corn-sheet" id="toc-cultivar-corn-sheet"><span class="toc-section-number">7.2</span> Cultivar (corn) sheet</a></li>
+<li><a href="#variety-file-format" id="toc-variety-file-format"><span class="toc-section-number">7.3</span> Variety file format</a></li>
+<li><a href="#biology-sheet" id="toc-biology-sheet"><span class="toc-section-number">7.4</span> Biology sheet</a></li>
+<li><a href="#weather-sheet" id="toc-weather-sheet"><span class="toc-section-number">7.5</span> Weather sheet</a></li>
+<li><a href="#understanding-the-soil-inputs" id="toc-understanding-the-soil-inputs"><span class="toc-section-number">7.6</span> Understanding the soil
+inputs</a></li>
+<li><a href="#soil-sheet" id="toc-soil-sheet"><span class="toc-section-number">7.7</span> Soil sheet</a></li>
+<li><a href="#solute-sheet" id="toc-solute-sheet"><span class="toc-section-number">7.8</span> Solute sheet</a></li>
+<li><a href="#dispersivity-sheet" id="toc-dispersivity-sheet"><span class="toc-section-number">7.9</span> Dispersivity sheet</a></li>
+<li><a href="#grid-ratio-sheet" id="toc-grid-ratio-sheet"><span class="toc-section-number">7.10</span> Grid ratio sheet</a></li>
+<li><a href="#output-files-g01g07" id="toc-output-files-g01g07"><span class="toc-section-number">7.11</span> Output files (G01–G07)</a></li>
+</ul></li>
+<li><a href="#open-items-to-resolve-before-wide-release" id="toc-open-items-to-resolve-before-wide-release"><span class="toc-section-number">8</span> Open items to resolve before wide
+release</a></li>
+<li><a href="#getting-help" id="toc-getting-help"><span class="toc-section-number">9</span> Getting help</a></li>
+<li><a href="#how-to-cite" id="toc-how-to-cite"><span class="toc-section-number">10</span> How to cite</a></li>
+<li><a href="#references" id="toc-references"><span class="toc-section-number">11</span> References</a></li>
+</ul>
+</nav>
+<h1 data-number="1" id="overview"><span class="header-section-number">1</span> Overview</h1>
+<p>MaizSim is a process-based model of maize growth and development
+coupled to <strong>2DSOIL</strong>, a two-dimensional finite-element
+model of soil water, heat, gas, and solute transport. The maize crop
+model (developed at the University of Washington) simulates phenology,
+canopy development, photosynthesis, carbon allocation, and root growth;
+2DSOIL (developed by Dr. Dennis Timlin, USDA-ARS, Beltsville) simulates
+the below-ground physical and chemical environment those roots grow
+into. The two run together at each time step: the crop draws water and
+nitrogen from the soil domain, and the soil state responds to root
+uptake, weather, and management.</p>
+<p>Running a simulation therefore requires three pieces of software,
+each doing a distinct job:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ExcelInterface</strong></td>
+<td>Excel workbook + VBA macros that hold your simulation data and
+generate every MaizSim input file plus the folder structure for each
+run</td>
+</tr>
+<tr class="even">
+<td><strong>CreateSoilFiles.exe</strong></td>
+<td>Builds the 2DSOIL finite-element grid and soil property files,
+calling <code>GridGen.dll</code> (mesh generation) and
+<code>Rosetta.exe</code> (pedotransfer functions that estimate soil
+hydraulic properties from texture)</td>
+</tr>
+<tr class="odd">
+<td><strong>Model executable</strong> (commonly
+<code>2dmaizsim.exe</code>, sometimes <code>2dsoil.exe</code> depending
+on the build)</td>
+<td>Runs the coupled crop + 2DSOIL simulation against the generated
+input files</td>
+</tr>
+</tbody>
+</table>
+<p>All three run on Windows; ExcelInterface additionally requires
+desktop Excel, because its VBA macros drive DOS batch files and call the
+Windows executables directly. This guide covers setup and batch
+operation on Windows (including a Windows VM).</p>
+<h2 data-number="1.1" id="workflow-and-file-relationships"><span class="header-section-number">1.1</span> Workflow and file
+relationships</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwMCAxMDEwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMSAxTDggNUwxIDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY2NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tID09PT09PT09PT09PSBSb3cgMTogc291cmNlIHdvcmtib29rcyA9PT09PT09PT09PT0gLS0+CiAgPHJlY3QgeD0iNjAiIHk9IjMwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjEyMCIgcng9IjEwIiBmaWxsPSIjZWFmMmZiIiBzdHJva2U9IiM0YTkwZDkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iMjUwIiB5PSI2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBiM2E2OCI+UHJvamVjdCBkYXRhIHdvcmtib29rPC90ZXh0PgogIDx0ZXh0IHg9IjI1MCIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjNhNjgiPmUuZy4gQWdNaXBFVDJzaW0ueGxzeDwvdGV4dD4KICA8dGV4dCB4PSIyNTAiIHk9IjEwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjMWE0ZDgwIj5EZXNjcmlwdGlvbiDCtyBXZWF0aGVyIMK3IFNvaWw8L3RleHQ+CiAgPHRleHQgeD0iMjUwIiB5PSIxMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzFhNGQ4MCI+VmFyaWV0eSDCtyBCaW9sb2d5IMK3IFNvbHV0ZSDCtyBUaWxsYWdlIMK3IEdhczwvdGV4dD4KCiAgPHJlY3QgeD0iNTYwIiB5PSIzMCIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMCIgZmlsbD0iI2VhZjJmYiIgc3Ryb2tlPSIjNGE5MGQ5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9Ijc1MCIgeT0iNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwYjNhNjgiPlRvb2wgd29ya2Jvb2s8L3RleHQ+CiAgPHRleHQgeD0iNzUwIiB5PSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiM2E2OCI+cmVhZCBwbGFudCBmaWxlc1Y5X211bGNoIChpbnRlZ3JhdGVkKS54bHNtPC90ZXh0PgogIDx0ZXh0IHg9Ijc1MCIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMxYTRkODAiPlZCQSBtYWNyb3M8L3RleHQ+CiAgPHRleHQgeD0iNzUwIiB5PSIxMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzFhNGQ4MCI+SW50ZXJmYWNlIHNoZWV0IChwYXRocyk8L3RleHQ+CgogIDxsaW5lIHgxPSI0NDAiIHkxPSI5MCIgeDI9IjU1OCIgeTI9IjkwIiBzdHJva2U9IiM2NjYiIHN0cm9rZS13aWR0aD0iMS40IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjQ5OSIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NDQiPklucHV0IGV4Y2VsIGZpbGU8L3RleHQ+CgogIDwhLS0gPT09PT09PT09PT09IFJvdyAyOiB0cmlnZ2VyID09PT09PT09PT09PSAtLT4KICA8cGF0aCBkPSJNNzUwIDE1MCBMNzUwIDE3MCBMNTAwIDE3MCBMNTAwIDE4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY2IiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KCiAgPHJlY3QgeD0iMzIwIiB5PSIxODgiIHdpZHRoPSIzNjAiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iI2VhZjJmYiIgc3Ryb2tlPSIjNGE5MGQ5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjUwMCIgeT0iMjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGIzYTY4Ij5TZWxlY3QgSURzIGFuZCBydW4gbWFjcm9zPC90ZXh0PgogIDx0ZXh0IHg9IjUwMCIgeT0iMjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMWE0ZDgwIj5NYWluU2VsZWN0TTwvdGV4dD4KCiAgPGxpbmUgeDE9IjUwMCIgeTE9IjI1MiIgeDI9IjUwMCIgeTI9IjI4OCIgc3Ryb2tlPSIjNjY2IiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KCiAgPCEtLSA9PT09PT09PT09PT0gUm93IDM6IGdlbmVyYXRlZCBwZXItc2ltIGZpbGVzID09PT09PT09PT09PSAtLT4KICA8cmVjdCB4PSIxNTAiIHk9IjI4OCIgd2lkdGg9IjcwMCIgaGVpZ2h0PSIxNzYiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjRmNCIgc3Ryb2tlPSIjOTk5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjUwMCIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMzMzIj5QZXItc2ltdWxhdGlvbiBpbnB1dCBmaWxlcyAod3JpdHRlbiB0byBlYWNoIFNpbSBmb2xkZXIpPC90ZXh0PgoKICA8ZyBmb250LXNpemU9IjEyLjUiIGZpbGw9IiMzMzMiPgogICAgPHJlY3QgeD0iMTc1IiB5PSIzMzAiIHdpZHRoPSIyMTUiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNiYmIiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMjgyIiB5PSIzNTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJ1biBmaWxlICguZGF0KTwvdGV4dD4KCiAgICA8cmVjdCB4PSI0MTAiIHk9IjMzMCIgd2lkdGg9IjIxNSIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2JiYiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1MTciIHk9IjM1MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VmFyaWV0eSBmaWxlPC90ZXh0PgoKICAgIDxyZWN0IHg9IjY0NSIgeT0iMzMwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYmJiIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjczNSIgeT0iMzUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CaW9sb2d5IGZpbGU8L3RleHQ+CgogICAgPHJlY3QgeD0iMTc1IiB5PSIzNzQiIHdpZHRoPSIyMTUiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNiYmIiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iMjgyIiB5PSIzOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRpbWUgLyBOaXRyb2dlbiBmaWxlPC90ZXh0PgoKICAgIDxyZWN0IHg9IjQxMCIgeT0iMzc0IiB3aWR0aD0iMjE1IiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYmJiIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDx0ZXh0IHg9IjUxNyIgeT0iMzk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Tb2x1dGUgZmlsZTwvdGV4dD4KCiAgICA8cmVjdCB4PSI2NDUiIHk9IjM3NCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2JiYiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI3MzUiIHk9IjM5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+V2VhdGhlciAvIENsaW1hdGUgZmlsZTwvdGV4dD4KCiAgICA8cmVjdCB4PSIxNzUiIHk9IjQxOCIgd2lkdGg9IjY1MCIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNmZmY3ZTYiIHN0cm9rZT0iI2Q5YTQ0MSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSI1MDAiIHk9IjQzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TGF5ZXIgZmlsZSAoLmx5cikgKyBncmlkMS5iYXQgIOKGkiAgdXNlZCBieSBDcmVhdGVTb2lsRmlsZXM8L3RleHQ+CiAgPC9nPgoKICA8IS0tID09PT09PT09PT09PSBSb3cgNDogQ3JlYXRlU29pbEZpbGVzICsgc2hhcmVkIHdhdGVyIGZpbGVzID09PT09PT09PT09PSAtLT4KICA8cGF0aCBkPSJNMjgyIDQ2NCBMMjgyIDUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY2IiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KCiAgPHJlY3QgeD0iMTUwIiB5PSI1MDAiIHdpZHRoPSIzMzAiIGhlaWdodD0iOTYiIHJ4PSIxMCIgZmlsbD0iI2VhZjdlZSIgc3Ryb2tlPSIjMmY5ZTQ0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjMxNSIgeT0iNTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMWE1YzJhIj5DcmVhdGVTb2lsRmlsZXMuZXhlPC90ZXh0PgogIDx0ZXh0IHg9IjMxNSIgeT0iNTUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMxYTVjMmEiPisgR3JpZEdlbi5kbGwsIFJvc2V0dGEuZXhlPC90ZXh0PgogIDx0ZXh0IHg9IjMxNSIgeT0iNTc0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMxYTVjMmEiPnJlYWRzIExheWVyIGZpbGUgKyBncmlkMS5iYXQ8L3RleHQ+CgogIDxyZWN0IHg9IjU5MCIgeT0iNTAwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9Ijk2IiByeD0iMTAiIGZpbGw9IiNmNGY0ZjQiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI3MjAiIHk9IjUzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzMzMyI+V2F0ZXIuZGF0PC90ZXh0PgogIDx0ZXh0IHg9IjcyMCIgeT0iNTU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMzMzIj5XYXRlcmJvdW5kLmRhdDwvdGV4dD4KICA8dGV4dCB4PSI3MjAiIHk9IjU3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjNTU1Ij5zaGFyZWQsIGJhc2UgZm9sZGVyIGxldmVsPC90ZXh0PgoKICA8IS0tID09PT09PT09PT09PSBSb3cgNTogZ3JpZC9zb2lsIG91dHB1dCA9PT09PT09PT09PT0gLS0+CiAgPGxpbmUgeDE9IjMxNSIgeTE9IjU5NiIgeDI9IjMxNSIgeTI9IjYzMiIgc3Ryb2tlPSIjNjY2IiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KCiAgPHJlY3QgeD0iMTUwIiB5PSI2MzIiIHdpZHRoPSIzMzAiIGhlaWdodD0iNjIiIHJ4PSIxMCIgZmlsbD0iI2VhZjdlZSIgc3Ryb2tlPSIjMmY5ZTQ0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjMxNSIgeT0iNjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMWE1YzJhIj5HcmlkICZhbXA7IHNvaWwgZmlsZXM8L3RleHQ+CgogIDwhLS0gPT09PT09PT09PT09IFJvdyA2OiBtb2RlbCBleGVjdXRhYmxlID09PT09PT09PT09PSAtLT4KICA8cmVjdCB4PSIzMzAiIHk9Ijc0MiIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI5NiIgcng9IjEwIiBmaWxsPSIjZWFmN2VlIiBzdHJva2U9IiMyZjllNDQiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNTUwIiB5PSI3NzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxYTVjMmEiPk1vZGVsIGV4ZWN1dGFibGU8L3RleHQ+CiAgPHRleHQgeD0iNTUwIiB5PSI3OTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxYTVjMmEiPjJkbWFpenNpbS5leGUgKG9yIDJkc29pbC5leGUpPC90ZXh0PgogIDx0ZXh0IHg9IjU1MCIgeT0iODE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMxYTVjMmEiPnJlYWRzIHJ1biBmaWxlICsgZ3JpZC9zb2lsIGZpbGVzICsgd2F0ZXIgZmlsZXM8L3RleHQ+CgogIDwhLS0gR3JpZCAmIHNvaWwgZmlsZXMgLT4gTW9kZWwgZXhlY3V0YWJsZSAtLT4KICA8cGF0aCBkPSJNMzE1IDY5NCBMMzE1IDcyMCBMNDYwIDcyMCBMNDYwIDc0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY2IiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8IS0tIFdhdGVyLmRhdCAtPiBNb2RlbCBleGVjdXRhYmxlIC0tPgogIDxwYXRoIGQ9Ik03MjAgNTk2IEw3MjAgNzIwIEw2NDAgNzIwIEw2NDAgNzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjYiIHN0cm9rZS13aWR0aD0iMS40IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDwhLS0gUnVuIGZpbGUgLT4gTW9kZWwgZXhlY3V0YWJsZSAocm91dGVkIHRocm91Z2ggdGhlIGNsZWFyIGNvcnJpZG9yIGJldHdlZW4gQ3JlYXRlU29pbEZpbGVzIGFuZCBXYXRlci5kYXQgYm94ZXMpIC0tPgogIDxwYXRoIGQ9Ik0yODIgNDY0IEwyODIgNDgwIEw1MzAgNDgwIEw1MzAgNzA1IEw1NTAgNzA1IEw1NTAgNzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjYiIHN0cm9rZS13aWR0aD0iMS40IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjM0MCIgeT0iNDc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjNDQ0Ij5ydW4gZmlsZTwvdGV4dD4KCiAgPCEtLSA9PT09PT09PT09PT0gUm93IDc6IG91dHB1dHMgPT09PT09PT09PT09IC0tPgogIDxsaW5lIHgxPSI1NTAiIHkxPSI4MzgiIHgyPSI1NTAiIHkyPSI4NzQiIHN0cm9rZT0iIzY2NiIgc3Ryb2tlLXdpZHRoPSIxLjQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CgogIDxyZWN0IHg9IjMzMCIgeT0iODc0IiB3aWR0aD0iNDQwIiBoZWlnaHQ9Ijc2IiByeD0iMTAiIGZpbGw9IiNmM2VlZmMiIHN0cm9rZT0iIzcwNDhhOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI1NTAiIHk9IjkwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzRhMmQ3YSI+T3V0cHV0IGZpbGVzPC90ZXh0PgogIDx0ZXh0IHg9IjU1MCIgeT0iOTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNGEyZDdhIj4qLmcwMSDigJMgKi5nMDcgIChwbGFudCwgbGVhZiwgc29pbCwgcm9vdCwgd2F0ZXIsIGVuZXJneSwgb3JnYW5pYy1tYXR0ZXIpPC90ZXh0PgoKICA8IS0tID09PT09PT09PT09PSBMZWdlbmQgPT09PT09PT09PT09IC0tPgogIDxnIGZvbnQtc2l6ZT0iMTEuNSI+CiAgICA8cmVjdCB4PSI2MCIgeT0iOTcyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjZWFmMmZiIiBzdHJva2U9IiM0YTkwZDkiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iODIiIHk9Ijk4NCIgZmlsbD0iIzMzMyI+RXhjZWwgLyBWQkE8L3RleHQ+CgogICAgPHJlY3QgeD0iMjAwIiB5PSI5NzIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiNmNGY0ZjQiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8dGV4dCB4PSIyMjIiIHk9Ijk4NCIgZmlsbD0iIzMzMyI+R2VuZXJhdGVkIC8gc2hhcmVkIGZpbGVzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjQwMCIgeT0iOTcyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjZWFmN2VlIiBzdHJva2U9IiMyZjllNDQiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iNDIyIiB5PSI5ODQiIGZpbGw9IiMzMzMiPkNvbXBpbGVkIGV4ZWN1dGFibGVzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjYwMCIgeT0iOTcyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjZjNlZWZjIiBzdHJva2U9IiM3MDQ4YTgiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHRleHQgeD0iNjIyIiB5PSI5ODQiIGZpbGw9IiMzMzMiPkZpbmFsIG91dHB1dDwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" /></p>
+<p>The project data workbook feeds the tool workbook’s macros, which
+write one folder of input files per simulation.
+<code>CreateSoilFiles.exe</code> turns the layer file and
+<code>grid1.bat</code> into grid/soil files; the model executable then
+combines those with the run file and the shared
+<code>Water.dat</code>/<code>Waterbound.dat</code> to produce the output
+files.</p>
+<h2 data-number="1.2" id="system-requirements"><span class="header-section-number">1.2</span> System requirements</h2>
+<p>Before anything else, confirm the target machine meets these. Several
+of these are the usual cause of a “double-click, nothing happens”
+failure on a fresh machine, because the executables depend on runtime
+libraries that a developer’s machine already has but a new user’s
+machine may not.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Windows 10 or 11</strong> (x64)</td>
+<td>On Apple Silicon Macs, use a Windows 11 ARM VM (Parallels/UTM); on
+Intel Macs, a VM or Bootcamp. Native x64 Windows is simplest.</td>
+</tr>
+<tr class="even">
+<td><strong>Desktop Microsoft Excel</strong></td>
+<td>Excel Online / web will not work — VBA macros require the installed
+desktop app. Microsoft 365 or a standalone license both work.</td>
+</tr>
+<tr class="odd">
+<td><strong>Intel Fortran runtime redistributable</strong></td>
+<td><code>2dmaizsim.exe</code> is compiled with Intel Fortran; the
+matching Intel Fortran/oneAPI runtime redistributable must be installed
+on the <em>run</em> machine, not just the build machine.
+<strong>[Confirm exact version with Dennis]</strong> — this is the most
+common silent-failure cause on a clean machine.</td>
+</tr>
+<tr class="even">
+<td><strong>.NET Framework</strong> (for
+<code>CreateSoilFiles.exe</code>)</td>
+<td><code>CreateSoilFiles.exe</code> is a C# executable and needs a
+compatible .NET Framework runtime. Most Windows 10/11 installs include a
+recent version, but a stripped VM may not. <strong>[Confirm required
+version with Dennis]</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Visual C++ runtime redistributable</strong></td>
+<td>Often required alongside the Fortran runtime for the C++ portion of
+the coupled model. <strong>[Confirm with Dennis whether the build
+statically links this or needs the redistributable]</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout-note">
+<p><strong>32-bit vs. 64-bit Excel:</strong> the optional
+<code>TextureClass(32).dll</code> is 32-bit only and works solely in
+32-bit Excel. It is not used by default in current workbook versions (an
+average dispersivity value is substituted), so 64-bit Excel is fine for
+normal use. Only if someone re-enables the texture-class lookup does
+Excel bitness matter — and then the workbook would need a 64-bit build
+of that DLL.</p>
+</div>
+<h2 data-number="1.3" id="quick-start"><span class="header-section-number">1.3</span> Quick start</h2>
+<p>The whole process in brief, for someone who just wants the steps.
+Each is detailed in the parts that follow.</p>
+<ol type="1">
+<li>Install the runtime prerequisites (System requirements above) and
+unzip the ExcelInterface package.</li>
+<li>Enable the Excel Developer tab and macros; open the tool workbook
+<strong>from its own folder</strong> (not a shortcut or Recent
+Files).</li>
+<li>In your project data workbook, put one row per simulation on the
+Description sheet.</li>
+<li>On the tool workbook’s Interface sheet, set the six path fields in
+cells <strong>B1:B6</strong> to point at this project.</li>
+<li><strong>Part 1</strong> — click “Select IDs and run macros” to
+generate each simulation’s input folder and files.</li>
+<li><strong>Part 2</strong> — run the grid batch (<code>grid1.bat</code>
+in each folder, or the <code>for /R</code> loop) to build the soil/grid
+files.</li>
+<li><strong>Part 3</strong> — run the model executable against each run
+file (single command, a <code>.bat</code> list, or the
+<code>for /R</code> loop).</li>
+<li>Check the <code>.g01</code>–<code>.g07</code> output files in each
+simulation folder (see “Confirm it actually ran”).</li>
+</ol>
+<p>First time through, do this with a bundled example project rather
+than your own data, to confirm the toolchain works.</p>
+<h1 data-number="2" id="part-1-prepare-simulation-scenarios-with-excelinterface"><span class="header-section-number">2</span> Part 1: Prepare simulation
+scenarios with ExcelInterface</h1>
+<h2 data-number="2.1" id="install-the-tool"><span class="header-section-number">2.1</span> Install the tool</h2>
+<h3 data-number="2.1.1" id="get-the-files"><span class="header-section-number">2.1.1</span> Get the files</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>git clone https:/<span class="at">/github</span>.com<span class="at">/USDA-ARS-ACSL/ExcelInterface</span>.git</span></code></pre></div>
+<p>This gives you:</p>
+<pre><code>ExcelInterface\
+    CreateSoilFIles\      &lt;- CreateSoilFiles.exe, GridGen.dll, Rosetta.exe
+    Example input\        &lt;- Kansas dryland, Maryland Eastern Shore, AgmipET2, Tropical_Temperate_Study
+    ExcelInterface\       &lt;- the macro/tool workbook and its supporting files
+    Variable Documentation\
+    Models.zip            &lt;- the compiled model executable(s) + DLLs</code></pre>
+<p>Unzip <code>Models.zip</code> into a <code>Models</code> folder —
+this is what your <code>MaizsimPath</code> field (below) should point
+to.</p>
+<p>For a larger, multi-project setup, use a top-level folder with a
+dedicated <code>BaseFolderForSims</code> for simulation output, separate
+from the tool install:</p>
+<pre><code>D:\MAIZSIM07\
+    ExcelInterface\
+    CreateSoils\
+    BaseFolderForSims\
+        Sim1\
+        ExcelDataTables.xlsx
+        Water.dat
+        Waterbound.dat
+        Executables\</code></pre>
+<p><code>Water.dat</code> and <code>Waterbound.dat</code> sit once at
+the shared level, since the same files are used by every simulation in a
+batch rather than duplicated into each folder.</p>
+<p>Copy into your <code>ExcelInterface\</code> folder:</p>
+<ul>
+<li>The tool workbook — named
+<code>read plant filesV9_mulch (integrated).xlsm</code> (earlier builds
+are V6/“no mulch” and V8/“mulch”; use whichever matches your MaizSim
+build)</li>
+<li><code>Dispersivity Lookup.xls</code></li>
+<li><code>Textureclass(32).dll</code> (32-bit Excel only; not used by
+default in current workbook versions)</li>
+</ul>
+<p>The model executable’s name isn’t fully consistent across versions —
+check your unzipped <code>Models</code> folder for the actual filename
+(<code>2dmaizsim.exe</code> is used as the example below; substitute
+yours).</p>
+<h3 data-number="2.1.2" id="enable-the-developer-tab-and-macros"><span class="header-section-number">2.1.2</span> Enable the Developer tab and
+macros</h3>
+<ol type="1">
+<li>Excel &gt; right-click the ribbon &gt; <strong>Customize the
+Ribbon</strong> &gt; check <strong>Developer</strong> &gt; OK.</li>
+<li>Open the workbook. If Windows blocks it as downloaded content:
+right-click the file &gt; <strong>Properties</strong> &gt;
+<strong>Unblock</strong> &gt; OK, then reopen.</li>
+<li><em>File &gt; Options &gt; Trust Center &gt; Trust Center Settings
+&gt; Macro Settings</em> &gt; enable macros (or “Disable with
+notification,” then <strong>Enable Content</strong> each time you open
+the file).</li>
+</ol>
+<h3 data-number="2.1.3" id="dispersivity-texture-class-dll-path-optional"><span class="header-section-number">2.1.3</span> Dispersivity / texture-class
+DLL path (optional)</h3>
+<p>Not required for normal use — the current workbook substitutes an
+average dispersivity value instead of doing a texture-class lookup. If
+you ever need to re-enable it:</p>
+<ul>
+<li>The dispersivity lookup file path is set in a class module, in
+<code>Public Sub Conn_Dispersiv()</code>.</li>
+<li>The <code>TextureClass(32).dll</code> path is hardcoded into the
+second line of the standard module <strong>Module 4</strong>.</li>
+</ul>
+<p>To edit either: Developer tab &gt; <strong>Visual Basic</strong> &gt;
+find the relevant module &gt; update the path (in quotes) &gt; save.</p>
+<h2 data-number="2.2" id="workbook-structure"><span class="header-section-number">2.2</span> Workbook structure</h2>
+<p>There are two workbooks involved, not one:</p>
+<ol type="1">
+<li><strong>The tool workbook</strong>
+(<code>read plant filesV9_mulch (integrated).xlsm</code>) — contains the
+VBA macros and an <strong>Interface</strong> sheet holding path
+configuration. It has no Description/Weather/Soil sheets itself.</li>
+<li><strong>The project data workbook</strong> — a separate
+<code>.xlsx</code> per project (e.g. <code>AgMipET2sim.xlsx</code>,
+<code>Kansas Inputs.xlsx</code>), referenced by the tool workbook’s
+“Input excel file” field. This is where you edit simulation data:
+Description, Weather, Climate, Soil, Variety, Biology, Solute, Tillage,
+Gas.</li>
+</ol>
+<p>You run the macros from the shared tool workbook; you edit simulation
+data in your project’s own data workbook.</p>
+<h3 data-number="2.2.1" id="sheets-and-how-they-link"><span class="header-section-number">2.2.1</span> Sheets and how they link</h3>
+<p>The <strong>Description</strong> sheet is the hub — one row per
+simulation — and every other sheet is looked up from it by ID:</p>
+<pre><code>[Description]WeatherID   → [Weather]WeatherID
+[Description]ClimateID   → [Climate]ClimateID, [Weather]ClimateID
+[Description]SoilFile    → [Soil]SoilName
+[Description]Hybrid      → [Variety]Hybrid
+[Description]Biology     → [Biology]BiologyID
+[Description]Solute      → [Solute]ID
+[Description]Tillage     → [Tillage]ID</code></pre>
+<p>Key columns on the <strong>Description</strong> sheet:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ID</code></td>
+<td>Unique key for the simulation</td>
+</tr>
+<tr class="even">
+<td><code>WeatherID</code></td>
+<td>Row in the Weather sheet</td>
+</tr>
+<tr class="odd">
+<td><code>Hybrid</code></td>
+<td>Variety name</td>
+</tr>
+<tr class="even">
+<td><code>VarietyFile</code></td>
+<td>Name of the variety file</td>
+</tr>
+<tr class="odd">
+<td><code>SoilName</code> / <code>SoilFile</code></td>
+<td>Soil name / soil file name</td>
+</tr>
+<tr class="even">
+<td><code>weatherfilename</code></td>
+<td>Name to give the generated weather file</td>
+</tr>
+<tr class="odd">
+<td><code>climatefile</code> / <code>ClimateID</code></td>
+<td>Climate file name / row with the climate data</td>
+</tr>
+<tr class="even">
+<td><code>Location</code></td>
+<td>Site name tied to a lat/lon</td>
+</tr>
+<tr class="odd">
+<td><code>NitrogenFile</code>, <code>Solute</code></td>
+<td>Nitrogen/solute data file names</td>
+</tr>
+<tr class="even">
+<td><code>path</code></td>
+<td>Sub-path under the base folder where this simulation’s files are
+written</td>
+</tr>
+<tr class="odd">
+<td><code>Biology</code></td>
+<td>Row in the Biology sheet</td>
+</tr>
+<tr class="even">
+<td><code>longName</code></td>
+<td>Optional, used by external programs</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="2.2.2" id="the-interface-sheet-tool-workbook"><span class="header-section-number">2.2.2</span> The Interface sheet (tool
+workbook)</h3>
+<p>The form with the paths the macros need — these six fields sit in
+cells <code>B1</code> through <code>B6</code> of the Interface sheet, in
+this order:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cell</th>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td>Input excel file</td>
+<td>The project data workbook</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td>Root path</td>
+<td>Path under which every simulation’s subfolder is written</td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td>MaizsimPath</td>
+<td>Folder containing the model executable and its DLL</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td>CreateSoils</td>
+<td>Folder containing <code>CreateSoilFiles.exe</code></td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td>ExcelInterface</td>
+<td>Folder containing the tool workbook</td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td>Weather CSV File Folder</td>
+<td>Folder holding the CSV(s) with raw weather data</td>
+</tr>
+</tbody>
+</table>
+<p>Typical example:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input excel file</td>
+<td><code>D:\MAIZSIM07\BARC_Nitro\BeltsNF inputs.xlsx</code></td>
+</tr>
+<tr class="even">
+<td>Root Path</td>
+<td><code>D:\MAIZSIM07\BARC_Nitro</code></td>
+</tr>
+<tr class="odd">
+<td>MaizsimPath</td>
+<td><code>D:\MAIZSIM07\BARC_Nitro</code></td>
+</tr>
+<tr class="even">
+<td>CreateSoils</td>
+<td><code>D:\Maizsim07\CreateSoils</code></td>
+</tr>
+<tr class="odd">
+<td>ExcelInterface</td>
+<td><code>D:\MAIZSIM07\ExcelInterface</code></td>
+</tr>
+<tr class="even">
+<td>Weather CSV File Folder</td>
+<td><code>D:\MAIZSIM07\BARC_Nitro</code></td>
+</tr>
+</tbody>
+</table>
+<p>MaizsimPath and Root Path are usually the same folder (executable
+kept alongside the project’s data), but they’re independent settings —
+set MaizsimPath to wherever the executable and DLL actually live.</p>
+<h3 data-number="2.2.3" id="two-rules-that-determine-whether-any-of-this-works"><span class="header-section-number">2.2.3</span> Two rules that determine
+whether any of this works</h3>
+<p><strong>Open the tool workbook from its own folder in File Explorer —
+not from a shortcut, a mapped/substituted drive alias, or Excel’s Recent
+Files list.</strong> The macros resolve their working directory through
+<code>CurDir()</code>, <code>ChDrive</code>, and
+<code>ThisWorkbook.Path</code>, and use that to launch
+<code>grid1.bat</code> and the model executable via Shell commands.
+Opening the file from anywhere other than its actual folder can leave
+the working directory pointed somewhere else, so Shell-driven steps fail
+silently or write to the wrong place. Always navigate to the folder in
+Explorer and double-click the file there.</p>
+<p><strong>Only one project block is ever read — the one sitting in
+cells B1:B6.</strong> The example workbook may show several project
+setups stacked vertically below the active one (AgmipET2, Kansas,
+BARC_Nitro, and so on), but <code>MainSelectM</code> and the other
+macros pull their six paths from the fixed cells
+<code>Interface!B1</code> through <code>B6</code> and nowhere else — the
+other blocks are inert reference copies, not a menu you select from. To
+switch to a different project, copy that project’s six values into B1:B6
+exactly (overwrite the existing values — don’t insert rows above them)
+before running any macro. If a batch run appears to use the wrong
+project’s files, this is almost always why.</p>
+<h3 data-number="2.2.4" id="vba-modules"><span class="header-section-number">2.2.4</span> VBA modules</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Produces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>WriteBiologyM</code></td>
+<td>Biology file</td>
+</tr>
+<tr class="even">
+<td><code>WriteIniM</code></td>
+<td>Initialization file</td>
+</tr>
+<tr class="odd">
+<td><code>WriteSoluteM</code></td>
+<td>Solute file</td>
+</tr>
+<tr class="even">
+<td><code>WriteManagement</code></td>
+<td>Management files</td>
+</tr>
+<tr class="odd">
+<td><code>WriteTimeM</code></td>
+<td>Time file</td>
+</tr>
+<tr class="even">
+<td><code>WriteVarietyM</code></td>
+<td>Variety file</td>
+</tr>
+<tr class="odd">
+<td><code>WriteClimateM</code></td>
+<td>Climate file</td>
+</tr>
+<tr class="even">
+<td><code>WriteNitM</code></td>
+<td>Nitrogen file</td>
+</tr>
+<tr class="odd">
+<td><code>WriteRunM</code></td>
+<td>Run file (the <code>.dat</code> file passed to the model
+executable)</td>
+</tr>
+<tr class="even">
+<td><code>MakeFoldersM</code></td>
+<td>Creates the simulation subfolders</td>
+</tr>
+<tr class="odd">
+<td><code>WriteLayerM</code></td>
+<td>Layer file for CreateSoilFiles, and each simulation’s
+<code>grid1.bat</code></td>
+</tr>
+<tr class="even">
+<td><code>WriteDripM</code></td>
+<td>Drip irrigation file</td>
+</tr>
+<tr class="odd">
+<td><code>WriteIrrigM</code></td>
+<td>Non-drip irrigation file</td>
+</tr>
+<tr class="even">
+<td><code>WriteGasM</code></td>
+<td>Gas (CO₂/O₂) parameter file</td>
+</tr>
+<tr class="odd">
+<td><code>WriteMulchM</code></td>
+<td>Residue/mulch application file</td>
+</tr>
+<tr class="even">
+<td><code>WriteWeaW</code></td>
+<td>Weather files, generated from a CSV</td>
+</tr>
+<tr class="odd">
+<td><code>WriteWatMovParamM</code></td>
+<td>Water-movement parameter file (surface head via
+<code>HritS</code>)</td>
+</tr>
+<tr class="even">
+<td><code>MainSelectM</code></td>
+<td>Runs the macros above for one or more selected simulation IDs — the
+batch-processing entry point</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="2.3" id="populate-one-row-per-simulation"><span class="header-section-number">2.3</span> Populate one row per
+simulation</h2>
+<p>Add one row to the <strong>Description</strong> sheet in your project
+data workbook for every simulation, each with a unique <code>ID</code>
+and its own <code>path</code>. Simulations can share weather, soil, or
+variety and only differ in the columns that actually change (planting
+date, hybrid, N rate, etc).</p>
+<p>For large batches, generate the Description sheet (and any other
+varying sheets) programmatically rather than typing rows by hand — build
+the row set as a dataframe in Python (<code>pandas</code>) or R
+(<code>readxl</code>/<code>writexl</code>/<code>openxlsx</code>) and
+write it into the sheet, keeping column headers and dtypes intact (see
+the weather CSV note below on why zeros need care).</p>
+<h2 data-number="2.4" id="select-ids-and-run-the-macros"><span class="header-section-number">2.4</span> Select IDs and run the
+macros</h2>
+<ol type="1">
+<li>On the Interface sheet, click <strong>Select IDs and run
+macros</strong>.</li>
+<li>Column C fills with all available IDs and a selection window
+opens.</li>
+<li>Select one, several, or all IDs for this batch.</li>
+<li>Confirm — <code>MainSelectM</code> runs <code>MakeFoldersM</code>,
+<code>WriteRunM</code>, <code>WriteBiologyM</code>,
+<code>WriteIniM</code>, <code>WriteSoluteM</code>,
+<code>WriteManagement</code>, <code>WriteTimeM</code>,
+<code>WriteVarietyM</code>, <code>WriteClimateM</code>,
+<code>WriteNitM</code>, <code>WriteLayerM</code>,
+<code>WriteDripM</code>, and (as applicable) <code>WriteGasM</code>,
+<code>WriteMulchM</code>, <code>WriteWeaW</code>,
+<code>WriteIrrigM</code>, <code>WriteWatMovParamM</code> — for every
+selected ID, each writing into its own subfolder under Root path.</li>
+</ol>
+<p>This produces one folder per simulation with its full set of MaizSim
+input files, plus a <code>grid1.bat</code>. Grid/soil files (Part 2) and
+the model run itself (Part 3) still need to happen.</p>
+<h2 data-number="2.5" id="weather-csv-format"><span class="header-section-number">2.5</span> Weather CSV format</h2>
+<p><code>WriteWeaW</code> builds weather files for each simulation from
+a CSV:</p>
+<ul>
+<li>All headings must be present regardless of data availability —
+<code>wind</code>, <code>RH</code>, and <code>CO2</code> can be left
+blank for daily/hourly data if unavailable.</li>
+<li>Hourly data requires <code>hour</code> and <code>temperature</code>
+at minimum.</li>
+<li>Daily data requires <code>tmax</code> and <code>tmin</code> at
+minimum.</li>
+<li><code>WeatherID</code> lets one site have multiple weather records;
+the Description sheet’s <code>WeatherID</code> selects which one a
+simulation uses.</li>
+<li>The first two <code>rain</code> values and the first
+<code>Srad</code> value should be small non-zero floats
+(e.g. <code>0.0001</code>) rather than <code>0</code> — a literal
+<code>0</code> in those cells can cause the whole column to be inferred
+as integer type, breaking decimal values elsewhere in the same
+column.</li>
+</ul>
+<h1 data-number="3" id="part-2-create-soil-grids-and-other-files-needed-for-each-simulation"><span class="header-section-number">3</span> Part 2: Create soil grids and
+other files needed for each simulation</h1>
+<h2 data-number="3.1" id="batch-build-the-grid-and-soil-files"><span class="header-section-number">3.1</span> Batch-build the grid and soil
+files</h2>
+<p>Each simulation’s <code>grid1.bat</code> (written by
+<code>WriteLayerM</code>) looks like:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>D:\Maizsim07\CreateSoils\CreateSoilFiles.exe <span class="st">&quot;D:\MAIZSIM07\AgMipEt\Iowa06\Iowa06.lyr&quot;</span> <span class="at">/GN</span> Iowa06 <span class="at">/SN</span> Harps</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">del</span> output</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">del</span> element_elm</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">del</span> grid_bnd</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">del</span> datagen2.dat</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">Dir</span> *.* <span class="kw">&gt;</span>dir.txt</span></code></pre></div>
+<p>To run every simulation’s <code>grid1.bat</code> in one pass, save
+this as <code>RunGridBatchFiles.bat</code> at the root of your project
+and run it from that root:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="at">/R</span> <span class="st">&quot;D:\MAIZSIM07\AgMipLowInputC&quot;</span> <span class="va">%%g</span> <span class="kw">in</span> <span class="kw">(</span>.<span class="kw">)</span> <span class="kw">do</span> <span class="kw">(</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">pushd</span> <span class="sc">%%</span><span class="va">g</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> now in <span class="sc">%%</span><span class="va">g</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    grid1.bat</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">popd</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<p>Replace the path with your batch’s root folder. It descends into
+every subfolder and runs <code>grid1.bat</code> wherever one exists.</p>
+<p>The <code>CreateSoilFiles</code> build must match your MaizSim
+gas-transport setting: <code>CreateSoilFiles_CO2</code> for the
+gas-transport-enabled branch, plain <code>CreateSoilFiles</code>
+otherwise. Grid/soil files missing gas-related fields (or
+<code>CreateSoilFiles.exe</code> erroring on a <code>.lyr</code> file
+that has them) usually means these are mismatched.</p>
+<p>Note that
+<code>SR1</code>/<code>SR2</code>/<code>IR1</code>/<code>IR2</code> on
+the gridratio sheet only control vertical (Z) node spacing. The
+across-row (X) spacing is a hardcoded geometric progression inside
+<code>GridGen.dll</code> (<code>FirstInterval = 0.5</code>,
+<code>IntervalRatio = 1.28</code>) and isn’t configurable from the
+workbook.</p>
+<h1 data-number="4" id="part-3-run-the-simulations"><span class="header-section-number">4</span> Part 3: Run the simulations</h1>
+<h2 data-number="4.1" id="single-simulation-quick-reference"><span class="header-section-number">4.1</span> Single-simulation quick
+reference</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>D:\MAIZSIM07\BaseFolderForSims<span class="kw">&gt;</span> 2dmaizsim.exe .\Sim1\runsim1.dat</span></code></pre></div>
+<p>One argument: the path to the run <code>.dat</code> file written by
+<code>WriteRunM</code>.</p>
+<h2 data-number="4.2" id="batch-run-the-model"><span class="header-section-number">4.2</span> Batch-run the model</h2>
+<p>For a handful of runs, list each command on its own line in one
+<code>.bat</code> file:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>2dmaizsim.exe .\Sim1\runsim1.dat</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>2dmaizsim.exe .\Sim2\runsim2.dat</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>2dmaizsim.exe .\Sim3\runsim3.dat</span></code></pre></div>
+<p>For large or irregularly-named batches, generate this list instead of
+typing it — either with the same <code>for /R</code> pattern used for
+the grid step, or with a short Python/R script that reads the
+<code>ID</code>/<code>path</code> columns from the Description sheet and
+writes one line per row:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="at">/R</span> <span class="st">&quot;D:\MAIZSIM07\BaseFolderForSims&quot;</span> <span class="va">%%d</span> <span class="kw">in</span> <span class="kw">(</span>.<span class="kw">)</span> <span class="kw">do</span> <span class="kw">(</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="at">exist</span> <span class="st">&quot;</span><span class="sc">%%</span><span class="va">d</span><span class="st">\run*.dat&quot;</span> <span class="kw">(</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">pushd</span> <span class="sc">%%</span><span class="va">d</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="va">%%f</span> <span class="kw">in</span> <span class="kw">(</span>run*.dat<span class="kw">)</span> <span class="kw">do</span> <span class="st">&quot;D:\MAIZSIM07\Executables\2dmaizsim.exe&quot;</span> <span class="st">&quot;</span><span class="sc">%%</span><span class="va">f</span><span class="st">&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">popd</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<h2 data-number="4.3" id="collect-outputs"><span class="header-section-number">4.3</span> Collect outputs</h2>
+<p>Each simulation folder gets the standard output files:</p>
+<ul>
+<li><code>*.g01</code> — plant output</li>
+<li><code>*.g02</code> — detailed leaf output</li>
+<li><code>*.g03</code> — water/temperature/solute concentration at soil
+grid nodes</li>
+<li><code>*.g04</code> — root information</li>
+<li><code>*.g05</code> — surface fluxes (ET, rainfall,
+transpiration)</li>
+<li><code>*.g06</code> — top/bottom boundary fluxes</li>
+<li><code>*.g07</code> — soil organic matter pools</li>
+</ul>
+<p>Since every simulation’s <code>path</code> is known from the
+Description sheet, a post-processing script (Python/R) can walk all the
+folders and assemble results into one combined dataset without needing
+to discover folder names at runtime.</p>
+<h2 data-number="4.4" id="confirm-it-actually-ran-a-worked-example"><span class="header-section-number">4.4</span> Confirm it actually ran: a
+worked example</h2>
+<p>Before running your own data, run one of the bundled example projects
+end to end. This confirms the whole toolchain — Excel macros,
+<code>CreateSoilFiles</code>, the runtime libraries, and the model
+executable — is working, and gives you a known-good reference to compare
+against.</p>
+<ol type="1">
+<li>Point the Interface sheet’s B1:B6 at one of the
+<code>Example input</code> projects (e.g. AgmipET2). Set
+<code>Input excel file</code> to that project’s <code>.xlsx</code>, and
+the four path fields to your actual folders.</li>
+<li>Run Part 1 (Select IDs and run macros), then Part 2
+(<code>grid1.bat</code>), then Part 3 (the model executable) for a
+single ID.</li>
+<li>Open the resulting <code>.g01</code> file in that simulation’s
+folder.</li>
+</ol>
+<p><strong>What a successful run looks like:</strong></p>
+<ul>
+<li>The simulation folder contains a <code>.g01</code> through
+<code>.g07</code> set, and the <code>.g01</code> file has a header row
+followed by many data rows — one per output time step — running from
+near the planting date through to the end of the season or
+maturity.</li>
+<li>Values are physically sensible and change smoothly over time: leaf
+area index rising from ~0 to a seasonal peak (roughly 3–5 for a healthy
+maize canopy) and then declining; total dry matter accumulating
+monotonically; <code>Note</code> transitioning from vegetative to
+reproductive stages partway through.</li>
+<li>No line is all zeros or filled with <code>NaN</code>,
+<code>Inf</code>, or <code>-999</code>.</li>
+</ul>
+<p><strong>Signs it failed or stopped early:</strong></p>
+<ul>
+<li>The <code>.g01</code> file exists but is only a header, or stops
+after a handful of rows well before the season ends → the model started
+but crashed mid-run (often a soil-side convergence or input problem —
+see Troubleshooting).</li>
+<li>No <code>.g0x</code> files at all → the executable never ran to the
+output stage. Most often a missing runtime library (see System
+requirements) or a working-directory problem (the workbook wasn’t opened
+from its own folder).</li>
+<li>Values that grow without bound, oscillate wildly, or go negative
+where they shouldn’t (negative dry matter, LAI above ~8) → a bad input
+parameter or a units mismatch upstream; compare the offending input file
+against the example.</li>
+</ul>
+<div class="callout-note">
+<p><strong>[For Dennis / Soo-Hyung to fill in]</strong> The most useful
+thing this section could add is a short table of <em>expected
+values</em> from the bundled example — e.g. peak LAI, total above-ground
+biomass, and grain yield for the AgmipET2 (or Kansas) example at its
+standard settings — so a new user can confirm not just that the model
+ran, but that it produced the <em>right</em> numbers. Those reference
+values should come from a run you both trust.</p>
+</div>
+<h2 data-number="4.5" id="does-the-model-print-anything"><span class="header-section-number">4.5</span> Does the model print
+anything?</h2>
+<p><strong>[Confirm behavior with Dennis]</strong> Note here whether
+<code>2dmaizsim.exe</code> writes progress or error messages to the
+console (and if so, what a normal completion message vs. an error looks
+like), or whether it runs silently and the only evidence of
+success/failure is the output files. New users will look for this, and
+stating it explicitly prevents a lot of “is it still running or did it
+hang?” confusion — especially in long batch runs.</p>
+<h1 data-number="5" id="version-notes"><span class="header-section-number">5</span> Version notes</h1>
+<ul>
+<li><strong>V6 (“no mulch”)</strong> — gas exchange branch, also used by
+the separate <code>CLASSIM_Desktop</code> GUI. Matric-potential input
+option, climate file output made consistent with MaizSim.</li>
+<li><strong>V8 (“mulch”)</strong> — residue model v2.0.1: CO2/O2 gas
+transport, litter/manure fertilization categories, moldboard tillage,
+CSV-driven weather files. First version with <code>WriteGasM</code>,
+<code>WriteMulchM</code>, <code>WriteWeaW</code>.</li>
+<li><strong>V9 (“mulch integrated”)</strong> — nitrous oxide as a
+tracked gas, ponded infiltration (two forms), clarified units, new water
+parameter file (<code>HritS</code> controls surface head). First version
+with <code>WriteIrrigM</code> and <code>WriteWatMovParamM</code> as
+separate modules.</li>
+</ul>
+<p>If results look inconsistent with someone else’s on the same nominal
+“version,” check which of these features — and which modules — are
+actually present in your copy.</p>
+<h1 data-number="6" id="troubleshooting"><span class="header-section-number">6</span> Troubleshooting</h1>
+<ul>
+<li><strong>Excel won’t run macros / “protected view” banner:</strong>
+right-click the file &gt; Properties &gt; <strong>Unblock</strong>, then
+check Trust Center macro settings.</li>
+<li><strong><code>grid1.bat</code> runs but produces no grid/soil
+files:</strong> confirm the <code>CreateSoils</code> path on the
+Interface sheet points to the folder actually containing
+<code>CreateSoilFiles.exe</code>, <code>GridGen.dll</code>, and
+<code>Rosetta.exe</code> — they must stay together.</li>
+<li><strong>A batch run silently skips some folders:</strong>
+<code>for /R</code> only acts where
+<code>grid1.bat</code>/<code>run*.dat</code> exist — check that the
+skipped ID’s row in Description has all required linked IDs (Soil,
+Hybrid, Biology, etc.) filled in.</li>
+<li><strong>Numbers appear rounded to integers in generated
+weather/climate files:</strong> check the first couple of rows of the
+affected column in your source CSV for literal zeros (see Weather CSV
+format above).</li>
+<li><strong>Paths with spaces:</strong> wrap them in quotes on the
+command line,
+e.g. <code>2dmaizsim.exe &quot;.\Example input\run_01\runrun_01.dat&quot;</code>.</li>
+</ul>
+<h1 data-number="7" id="variable-reference"><span class="header-section-number">7</span> Variable reference</h1>
+<h2 data-number="7.1" id="crops-sheet"><span class="header-section-number">7.1</span> Crops sheet</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>Unique identifier</td>
+<td>integer</td>
+</tr>
+<tr class="even">
+<td><code>cropname</code></td>
+<td>Crop name</td>
+<td><code>corn</code> / <code>soybean</code> / <code>potato</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>cultivar_corn</code> is the cultivar sheet for corn
+specifically, linked via <code>croplinkid</code>; other crops would have
+their own equivalent sheet.</p>
+<h2 data-number="7.2" id="cultivar-corn-sheet"><span class="header-section-number">7.2</span> Cultivar (corn) sheet</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Typical value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hybridname</code></td>
+<td>Hybrid name</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>gdd2mat</code></td>
+<td>Growing degree days to maturity</td>
+<td>—</td>
+<td><em>(not currently used)</em></td>
+</tr>
+<tr class="odd">
+<td><code>juvenileleaves</code></td>
+<td>Juvenile leaves</td>
+<td>17</td>
+<td>leaves</td>
+</tr>
+<tr class="even">
+<td><code>croplinkid</code></td>
+<td>Links to the Crops sheet</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>DaylengthSensitive</code></td>
+<td>1 if flowering time depends on daylength</td>
+<td>1</td>
+<td>flag</td>
+</tr>
+<tr class="even">
+<td><code>Rmax_LTAR</code></td>
+<td>Leaf tip appearance rate at optimum temperature</td>
+<td>0.53</td>
+<td>leaves/day</td>
+</tr>
+<tr class="odd">
+<td><code>Rmax_LTIR</code></td>
+<td>Leaf tip initiation rate at optimum temperature</td>
+<td>0.978</td>
+<td>leaves/day</td>
+</tr>
+<tr class="even">
+<td><code>PhyllFrmTassel</code></td>
+<td>Phyllocrons from tassel appearance to silking</td>
+<td>3</td>
+<td>leaves-equivalent</td>
+</tr>
+<tr class="odd">
+<td><code>StayGreen</code></td>
+<td>Relative delay of senescence — higher = more delay</td>
+<td>3–4.5</td>
+<td>unitless</td>
+</tr>
+<tr class="even">
+<td><code>LM_Min</code></td>
+<td>Potential length of the longest leaf</td>
+<td>110–120</td>
+<td>cm</td>
+</tr>
+<tr class="odd">
+<td><code>RRRM</code> / <code>RRRY</code></td>
+<td>Radial resistance of old / young roots per cm root in soil cell</td>
+<td>166.7 / 31.3</td>
+<td>bar·hr/g</td>
+</tr>
+<tr class="even">
+<td><code>RVRL</code></td>
+<td>Root vascular resistance per cm root</td>
+<td>0.73</td>
+<td>bar·hr/g</td>
+</tr>
+<tr class="odd">
+<td><code>ALPM</code> / <code>ALPY</code></td>
+<td>Relative growth rate of mature / young leaves</td>
+<td>0.55 / 0.04</td>
+<td>day⁻¹</td>
+</tr>
+<tr class="even">
+<td><code>RTWL</code></td>
+<td>Average root dry weight per unit length</td>
+<td>0.0001059</td>
+<td>g/cm</td>
+</tr>
+<tr class="odd">
+<td><code>RTMinWTperArea</code></td>
+<td>Minimum root weight per unit area</td>
+<td>0.0002</td>
+<td>g/cm²</td>
+</tr>
+<tr class="even">
+<td><code>EPSI</code></td>
+<td>Weighting factor for N from the previous time step</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>lUpW</code></td>
+<td>Upstream weighting factor</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>CourMax</code></td>
+<td>Courant number for time-step weighting</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Diffx</code> / <code>Diffz</code></td>
+<td>Root-growth diffusion coefficient, x / z direction</td>
+<td>2.4 / 2.9</td>
+<td>time⁻¹</td>
+</tr>
+<tr class="even">
+<td><code>VelZ</code></td>
+<td>Downward growth rate from gravity (not normally used)</td>
+<td>0</td>
+<td>time⁻¹</td>
+</tr>
+<tr class="odd">
+<td><code>Isink</code></td>
+<td>Method for N-uptake sink calculation (see below)</td>
+<td>1</td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td><code>Rroot</code></td>
+<td>Average root radius</td>
+<td>0.017</td>
+<td>cm</td>
+</tr>
+<tr class="odd">
+<td><code>ConstI_M</code> / <code>ConstK_M</code> /
+<code>Cmin0_M</code></td>
+<td>Michaelis–Menten uptake params, mature roots</td>
+<td>35 / 0.5 / 0.01</td>
+<td>mg d⁻¹cm⁻¹ / µmol NO₃/cm³ / µmol NO₃/cm³</td>
+</tr>
+<tr class="even">
+<td><code>ConstI_Y</code> / <code>ConstK_Y</code> /
+<code>Cmin0_Y</code></td>
+<td>Same, young roots</td>
+<td>17.2 / 0.75 / 0.03</td>
+<td>(same units)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Isink</code> codes: <code>0</code> passive root-mass uptake (no
+kinetics); <code>1</code> plant-regulated diffusive + convective uptake;
+<code>2</code> convective-diffusive uptake, no plant regulation
+(constant I_max); <code>3</code> diffusive uptake only, no
+water-movement effect; <code>4</code> Michaelis–Menten uptake only.</p>
+<p><code>StayGreen</code> and <code>LM_Min</code> have two values in
+circulation (3 vs. 4.5, and 110 vs. 120 respectively) — check which is
+actually in your live database before assuming either figure.
+<code>Isink</code>, <code>lUpW</code>, and similar fields also appear
+with capital-I / lowercase-l variants
+(<code>ISink</code>/<code>lsink</code>,
+<code>IUPW</code>/<code>lUpW</code>) across different sources — these
+render identically in some fonts and are very likely the same field, not
+different columns.</p>
+<h2 data-number="7.3" id="variety-file-format"><span class="header-section-number">7.3</span> Variety file format</h2>
+<p><code>WriteVarietyM</code> writes the cultivar parameters to a
+plain-text file in this layout:</p>
+<pre><code>Corn growth simulation for  &lt;Hybrid&gt;   variety
+ Thermal time from flowering to maturity: &lt;value&gt;  degree days with Tb=6 °C.
+GDD to      Juvenile   Daylength   StayGreen  LA_min  Rmax_LTAR              Rmax_LTIR                Phyllochrons from
+maturity    leaves     Sensitive               Leaf tip appearance   Leaf tip initiation       TassellInit
+&lt;GDD_TO_MAT&gt; &lt;JuvenileLeaves&gt; &lt;DayLengthSensitive&gt; &lt;StayGreen&gt; &lt;LM_min&gt; &lt;RMax_LTAR&gt; &lt;RMax_LTIR&gt; &lt;PhyllFrmTassel&gt;
+[SoilRoot]
+*** WATER UPTAKE PARAMETER INFORMATION **************************
+ RRRM       RRRY    RVRL
+&lt;RRRM&gt; &lt;RRRY&gt; &lt;RVRL&gt;
+ ALPM    ALPY     RTWL    RtMinWtPerUnitArea
+&lt;ALPM&gt; &lt;ALPY&gt; &lt;RTWL&gt; &lt;RTMinWTperArea&gt;
+[RootDiff]
+ *** ROOT MOVER PARAMETER INFORMATION ***
+EPSI        lUpW             CourMax
+&lt;EPSI&gt; &lt;lUpW&gt; &lt;CourMax&gt;
+Diffusivity and geotropic velocity
+&lt;Diffx&gt; &lt;Diffz&gt; &lt;Velz&gt;
+[SoilNitrogen]
+*** NITROGEN ROOT UPTAKE PARAMETER INFORMATION **************************
+ISINK    Rroot
+&lt;ISink&gt; &lt;Rroot&gt;
+ConstI   Constk     Cmin0
+&lt;ConstI_M&gt; &lt;ConstK_M&gt; &lt;Cmin0_M&gt;
+&lt;ConstI_Y&gt; &lt;ConstK_Y&gt; &lt;Cmin0_Y&gt;</code></pre>
+<p>Useful for hand-editing a variety file, writing a parser, or checking
+that a batch-generated file has fields in the expected order. Preserve
+the <code>[SoilRoot]</code>, <code>[RootDiff]</code>, and
+<code>[SoilNitrogen]</code> section headers exactly — MaizSim’s reader
+keys on them when parsing the file.</p>
+<h2 data-number="7.4" id="biology-sheet"><span class="header-section-number">7.4</span> Biology sheet</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>Identifier</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>dthH</code> / <code>dthL</code></td>
+<td>Highest / lowest volumetric water content for which the process is
+optimal</td>
+<td>0.1 / 0.08</td>
+<td>cm³/cm³</td>
+</tr>
+<tr class="odd">
+<td><code>es</code></td>
+<td>Relative effect of moisture at saturation</td>
+<td>0.06</td>
+<td>fraction</td>
+</tr>
+<tr class="even">
+<td><code>Th_m</code></td>
+<td>Exponent for e(θ) dependence on water content</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>tb</code></td>
+<td>Base temperature where e(T) = 1</td>
+<td>20</td>
+<td>°C</td>
+</tr>
+<tr class="even">
+<td><code>QT</code></td>
+<td>Rate-change factor per 10 °C temperature change</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>dThD</code></td>
+<td>Threshold water content below which no denitrification occurs</td>
+<td>0.1</td>
+<td>cm³/cm³</td>
+</tr>
+<tr class="even">
+<td><code>Th_d</code></td>
+<td>Exponent for e(d) dependence on water content</td>
+<td>2</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.5" id="weather-sheet"><span class="header-section-number">7.5</span> Weather sheet</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>Identifier</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>stationtype</code></td>
+<td>Subset name for a weather station, if parameters/average CO₂ vary
+within it</td>
+<td>string</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Site</code></td>
+<td>Links weather to a site</td>
+<td>string</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>DailyBulb</code></td>
+<td>1 if daily/hourly wet-bulb temps available</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>DailyWInd</code></td>
+<td>1 if daily/hourly wind speeds available</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>RainIntensity</code></td>
+<td>1 if daily precipitation intensity available (daily data only)</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>DailyConc</code></td>
+<td>1 if daily nitrate-N in rainwater available</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>Furrow</code></td>
+<td>1 if furrow irrigation</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>RelHumid</code></td>
+<td>1 if daily/hourly RH available</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>DailyCO2</code></td>
+<td>1 if daily CO₂ available</td>
+<td>1 or 0</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Bsolar</code></td>
+<td>Factor to convert solar radiation units</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>Btemp</code> / <code>Atemp</code></td>
+<td>Factors to convert temperature units</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Erain</code></td>
+<td>Factor to convert precipitation units</td>
+<td>0.1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>BWInd</code></td>
+<td>Factor to convert wind units</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>BIR</code></td>
+<td>Factor to convert rainfall-intensity units (0.1 = mm→cm)</td>
+<td>0.1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>AvgWind</code></td>
+<td>Average wind if daily wind unavailable</td>
+<td>5</td>
+<td>km/hr</td>
+</tr>
+<tr class="odd">
+<td><code>AvgRainRate</code></td>
+<td>Average precipitation rate</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>ChemCOnc</code></td>
+<td>Average N content in rainfall/irrigation water</td>
+<td>10</td>
+<td>µg/L</td>
+</tr>
+<tr class="odd">
+<td><code>RH</code></td>
+<td>Relative humidity</td>
+<td>—</td>
+<td>%</td>
+</tr>
+<tr class="even">
+<td><code>AvgCO2</code></td>
+<td>Average CO₂ if daily/hourly unavailable</td>
+<td>400</td>
+<td>ppm</td>
+</tr>
+<tr class="odd">
+<td><code>HourlyWeather</code></td>
+<td>Flag for hourly-weather availability</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.6" id="understanding-the-soil-inputs"><span class="header-section-number">7.6</span> Understanding the soil
+inputs</h2>
+<p>The soil sheet has more parameters than any other, and for anyone who
+isn’t a soil physicist it’s the part of the setup most likely to cause
+confusion. This primer explains what the parameters mean, where they
+come from, and — most usefully — which ones you actually need to supply
+versus which are either derived automatically or safe to leave at their
+defaults. The specifics flagged <strong>[confirm with Dennis]</strong>
+should be verified against your 2DSOIL build before this goes to end
+users.</p>
+<p><strong>The soil domain is built in layers.</strong> Each row of the
+Soil sheet describes one soil layer, from the surface down.
+<code>Bottom_depth</code> sets how deep that layer extends; stack
+several rows to describe a profile with changing properties by depth.
+Within a layer, the properties below are assumed uniform.</p>
+<p><strong>The water-retention curve is the heart of it.</strong> Soil
+doesn’t hold water like a bucket — how much water it retains depends on
+how hard the soil is “pulling” on it (the matric potential, a suction,
+always negative). Plot water content against that suction and you get an
+S-shaped water-retention curve. 2DSOIL uses the <em>van Genuchten</em>
+equation to describe this curve, and four parameters define its
+shape:</p>
+<ul>
+<li><code>thr</code> (residual water content, θr) — the water that stays
+behind even at very high suction; the low end of the curve.</li>
+<li><code>ths</code> (saturated water content, θs) — the water content
+when all pores are full; the high end. Numerically close to
+porosity.</li>
+<li><code>Alfa</code> (α) — roughly, the inverse of the suction at which
+the soil starts draining freely; it sets <em>where</em> along the
+suction axis the curve makes its big drop.</li>
+<li><code>n</code> — how sharply the curve drops; higher <code>n</code>
+= a more abrupt transition, typical of sandy soils with uniform pore
+sizes.</li>
+</ul>
+<p>Two related fields, <code>TH33</code> and <code>TH1500</code>, are
+the water contents at −330 cm and −15,000 cm suction — the conventional
+“field capacity” and “permanent wilting point.” The water a crop can
+actually use lives between these two, so they’re worth getting right
+even though the model works in terms of the full curve.</p>
+<p><strong>Hydraulic conductivity</strong> — <code>Ks</code> is how fast
+water moves through the soil when it’s saturated (the pipe’s maximum
+flow rate). <code>Kk</code>/<code>thk</code> define a modified
+near-saturation branch of the conductivity curve; <strong>[confirm with
+Dennis whether these are normally left at defaults or need per-soil
+values]</strong>.</p>
+<p><strong>You usually don’t type most of these in — Rosetta estimates
+them.</strong> This is the key point for non-specialists.
+<code>CreateSoilFiles.exe</code> calls <strong>Rosetta</strong>, a
+well-established pedotransfer model, which <em>predicts</em> the van
+Genuchten parameters (<code>thr</code>, <code>ths</code>,
+<code>Alfa</code>, <code>n</code>, <code>Ks</code>) from things that are
+much easier to measure or look up: sand/silt/clay percentages
+(<code>Sand</code>/<code>Silt</code>/<code>Clay</code>) and bulk density
+(<code>BD</code>). So the normal workflow is: <strong>supply texture and
+bulk density, and let Rosetta fill in the hydraulic parameters.</strong>
+You’d only enter van Genuchten values by hand if you have measured
+retention data for your specific soil and want to override the
+estimates. <strong>[Confirm with Dennis exactly which columns Rosetta
+populates vs. which the user must always supply in your
+build.]</strong></p>
+<p><strong>Initial conditions vs. properties.</strong> Some soil-sheet
+fields aren’t fixed properties but the <em>starting state</em> of the
+simulation: <code>HnNew</code> (initial matric potential — how wet the
+soil is at the start; must be negative), <code>Tmpr</code> (initial soil
+temperature), and <code>NO3</code>/<code>NH4</code> (initial nitrate and
+ammonium). These you set to represent conditions at the start of your
+simulation period.</p>
+<p><strong>The nitrogen and carbon cycling parameters</strong>
+(<code>kh</code>, <code>kL</code>, <code>km</code>, <code>kn</code>,
+<code>kd</code>, the C/N ratios
+<code>r0</code>/<code>rL</code>/<code>rm</code>, and
+<code>fe</code>/<code>fh</code>/<code>fa</code>/<code>nq</code>/<code>cs</code>)
+govern how fast organic matter decomposes, how nitrogen mineralizes and
+nitrifies, and how denitrification proceeds. These are rate constants
+for soil biogeochemistry. For most users these should be <strong>left at
+their defaults</strong> unless you have site-specific reason and
+expertise to change them — they’re calibrated values, not things to
+guess at. <strong>[Dennis: worth confirming which, if any, a typical
+user should ever touch.]</strong></p>
+<p>Quick guide to what a typical user supplies vs. leaves alone:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Fields</th>
+<th>Who sets it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Layer geometry</td>
+<td><code>Bottom_depth</code></td>
+<td>User (your profile)</td>
+</tr>
+<tr class="even">
+<td>Texture + density</td>
+<td><code>Sand</code>, <code>Silt</code>, <code>Clay</code>,
+<code>BD</code>, <code>OM_pct</code></td>
+<td>User (measured/looked up)</td>
+</tr>
+<tr class="odd">
+<td>Hydraulic properties</td>
+<td><code>thr</code>, <code>ths</code>, <code>Alfa</code>,
+<code>n</code>, <code>Ks</code>, <code>Kk</code>, <code>thk</code>,
+<code>TH33</code>, <code>TH1500</code></td>
+<td>Usually <strong>Rosetta-derived</strong> from texture; override only
+with measured data</td>
+</tr>
+<tr class="even">
+<td>Initial conditions</td>
+<td><code>HnNew</code>, <code>Tmpr</code>, <code>NO3</code>,
+<code>NH4</code></td>
+<td>User (start-of-run state)</td>
+</tr>
+<tr class="odd">
+<td>Biogeochemistry rates</td>
+<td><code>kh</code>, <code>kL</code>, <code>km</code>, <code>kn</code>,
+<code>kd</code>, <code>r0</code>, <code>rL</code>, <code>rm</code>,
+<code>fe</code>, <code>fh</code>, <code>fa</code>, <code>nq</code>,
+<code>cs</code></td>
+<td>Leave at defaults unless expert</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.7" id="soil-sheet"><span class="header-section-number">7.7</span> Soil sheet</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Bottom_depth</code></td>
+<td>Distance to the bottom of the layer</td>
+<td>10 (example, surface layer)</td>
+<td>cm</td>
+</tr>
+<tr class="even">
+<td><code>OM_pct</code></td>
+<td>Organic matter fraction</td>
+<td>0.004</td>
+<td>fraction</td>
+</tr>
+<tr class="odd">
+<td><code>NO3</code> / <code>NH4</code></td>
+<td>Nitrate / ammonium</td>
+<td>5 / 1</td>
+<td>µg/cm³ (ppm)</td>
+</tr>
+<tr class="even">
+<td><code>HnNew</code></td>
+<td>Soil matric potential (must be &lt; 0)</td>
+<td>−100</td>
+<td>cm</td>
+</tr>
+<tr class="odd">
+<td><code>Tmpr</code></td>
+<td>Soil temperature</td>
+<td>23</td>
+<td>°C</td>
+</tr>
+<tr class="even">
+<td><code>Sand</code> / <code>Silt</code> / <code>Clay</code></td>
+<td>Texture fractions</td>
+<td>55 / 35 / 10</td>
+<td>%</td>
+</tr>
+<tr class="odd">
+<td><code>BD</code></td>
+<td>Bulk density</td>
+<td>1.3</td>
+<td>g/cm³</td>
+</tr>
+<tr class="even">
+<td><code>TH33</code> / <code>TH1500</code></td>
+<td>Water content at −330 cm / −1500 cm matric potential</td>
+<td>0.34 / 0.05</td>
+<td>cm³/cm³</td>
+</tr>
+<tr class="odd">
+<td><code>thr</code> / <code>ths</code></td>
+<td>Residual / saturated water content (van Genuchten)</td>
+<td>0.02 / 0.39</td>
+<td>cm³/cm³</td>
+</tr>
+<tr class="even">
+<td><code>tha</code>, <code>th</code></td>
+<td>Residual and saturated volumetric water content (alternate
+fields)</td>
+<td>0.02 / 0.39</td>
+<td>cm³/cm³</td>
+</tr>
+<tr class="odd">
+<td><code>Alfa</code></td>
+<td>van Genuchten α (slope)</td>
+<td>0.003</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>n</code></td>
+<td>van Genuchten pore-size-distribution parameter</td>
+<td>1.2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Ks</code></td>
+<td>Saturated hydraulic conductivity</td>
+<td>12</td>
+<td>cm/day</td>
+</tr>
+<tr class="even">
+<td><code>Kk</code> / <code>thk</code></td>
+<td>Saturated K and water content for the modified van Genuchten
+near-saturation branch</td>
+<td>12 / 0.39</td>
+<td>cm/day, cm³/cm³</td>
+</tr>
+<tr class="odd">
+<td><code>kh</code></td>
+<td>Potential mineralization rate, stable humus pool</td>
+<td>7.0E-5</td>
+<td>day⁻¹</td>
+</tr>
+<tr class="even">
+<td><code>kL</code></td>
+<td>Potential plant-residue decomposition rate</td>
+<td>0.035</td>
+<td>day⁻¹</td>
+</tr>
+<tr class="odd">
+<td><code>km</code></td>
+<td>Potential organic-fertilizer decomposition rate</td>
+<td>0.07</td>
+<td>day⁻¹</td>
+</tr>
+<tr class="even">
+<td><code>kn</code></td>
+<td>Potential nitrification rate</td>
+<td>0.02</td>
+<td>day⁻¹</td>
+</tr>
+<tr class="odd">
+<td><code>kd</code></td>
+<td>Potential denitrification rate</td>
+<td>1.0E-5</td>
+<td>mg L⁻¹ day⁻¹</td>
+</tr>
+<tr class="even">
+<td><code>fe</code></td>
+<td>Microbial synthesis efficiency</td>
+<td>0.6</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>fh</code></td>
+<td>Humification fraction</td>
+<td>0.2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>r0</code></td>
+<td>C/N ratio, decomposer biomass + humification products</td>
+<td>10</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>rL</code></td>
+<td>C/N ratio, plant residues</td>
+<td>50</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>rm</code></td>
+<td>C/N ratio, organic fertilizer</td>
+<td>10</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>fa</code></td>
+<td>Fraction of mineral N available for immobilization</td>
+<td>0.1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>nq</code></td>
+<td>Ratio of mineral nitrate to mineral ammonium, soil-specific</td>
+<td>8</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>cs</code></td>
+<td>Michaelis-Menten constant for denitrification</td>
+<td>1.0E-5</td>
+<td>mg L⁻¹</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.8" id="solute-sheet"><span class="header-section-number">7.8</span> Solute sheet</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>Identifier</td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td>Solute name</td>
+</tr>
+<tr class="odd">
+<td><code>EPSI</code></td>
+<td>Previous-time-step weighting factor</td>
+</tr>
+<tr class="even">
+<td><code>IUPW</code></td>
+<td>Upstream-weighting flag (cf. <code>lUpW</code> in Cultivar)</td>
+</tr>
+<tr class="odd">
+<td><code>CourMax</code></td>
+<td>Courant number</td>
+</tr>
+<tr class="even">
+<td><code>Diffusion_Coeff</code></td>
+<td>Diffusion coefficient</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.9" id="dispersivity-sheet"><span class="header-section-number">7.9</span> Dispersivity sheet</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Texture class</th>
+<th>alpha (tortuosity factor)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sand</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>Loamy sand</td>
+<td>1.6</td>
+</tr>
+<tr class="odd">
+<td>Sandy loam</td>
+<td>3.4</td>
+</tr>
+<tr class="even">
+<td>Loam</td>
+<td>4.6</td>
+</tr>
+<tr class="odd">
+<td>Silt loam</td>
+<td>5.6</td>
+</tr>
+<tr class="even">
+<td>Sandy clay loam</td>
+<td>6.0</td>
+</tr>
+<tr class="odd">
+<td>Silt</td>
+<td>7.0</td>
+</tr>
+<tr class="even">
+<td>Clay loam</td>
+<td>8.1</td>
+</tr>
+<tr class="odd">
+<td>Sandy clay</td>
+<td>10.9</td>
+</tr>
+<tr class="even">
+<td>Silty clay loam</td>
+<td>9.6</td>
+</tr>
+<tr class="odd">
+<td>Silty clay</td>
+<td>11.0</td>
+</tr>
+<tr class="even">
+<td>Clay</td>
+<td>12.8</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.10" id="grid-ratio-sheet"><span class="header-section-number">7.10</span> Grid ratio sheet</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SR1</code></td>
+<td>Surface-node spacing ratio (closer to 1, but always &gt; 1, gives
+more uniform spacing)</td>
+<td>1.6</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>SR2</code></td>
+<td>Surface-node minimum distance (surface to first layer)</td>
+<td>0.05</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>IR1</code></td>
+<td>Interior-node spacing ratio</td>
+<td>2.1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>IR2</code></td>
+<td>Interior-node minimum distance at a boundary</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>PlantingDepth</code></td>
+<td>Seed depth</td>
+<td>5</td>
+<td>cm</td>
+</tr>
+<tr class="even">
+<td><code>XLimitRoot</code></td>
+<td>Maximum initial rooting depth at emergence (potato)</td>
+<td>25</td>
+<td>cm</td>
+</tr>
+<tr class="odd">
+<td><code>BottomBC</code></td>
+<td>Bottom boundary condition</td>
+<td>1</td>
+<td><code>1</code>=constant, <code>-2</code>=seepage face,
+<code>7</code>=unit hydraulic gradient drainage</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.11" id="output-files-g01g07"><span class="header-section-number">7.11</span> Output files (G01–G07)</h2>
+<p><strong>G01 (plant-level, per time step)</strong> —
+<code>date</code>, <code>jday</code> (days since 1/1/1900),
+<code>time</code>;
+<code>Leaves</code>/<code>MaturLvs</code>/<code>Dropped</code> (leaf
+counts); <code>LA/pl</code>, <code>LA_dead</code>, <code>LAI</code>
+(leaf area); <code>RH</code>, <code>LeafWP</code> (leaf water potential,
+bars), <code>PFD</code>, <code>SolRad</code>, <code>SoilT</code>,
+<code>Tair</code>, <code>Tcan</code>;
+<code>ETdmd</code>/<code>ETsply</code> (transpiration demand/actual,
+g/plant); <code>Pn</code>/<code>Pg</code>/<code>Respir</code> (net/gross
+photosynthesis, respiration, mg CO₂ m⁻² hr⁻¹); <code>av_gs</code>
+(stomatal conductance), <code>VPD</code>; <code>Nitr</code>,
+<code>N_Dem</code>, <code>NUpt</code>, <code>LeafN</code> (N
+content/demand/uptake); <code>PCRL</code> (C allocated to roots);
+<code>totalDM</code>/<code>shootDM</code>/<code>earDM</code>/<code>TotleafDM</code>/<code>DrpLfDM</code>/<code>stemDM</code>/<code>rootDM</code>/<code>SoilRt</code>
+(dry matter pools, g/plant); <code>MxRtDep</code> (max root depth, cm);
+<code>AvailW</code> (available water, g); <code>solubleC</code> (soluble
+sugars as C); <code>Note</code> (vegetative/reproductive stage).</p>
+<p><strong>G02 (per-leaf detail)</strong> —
+<code>Lvs_Init</code>/<code>Lvs_Apr</code> (leaves initiated/appeared),
+<code>Leaf_#</code>, <code>area</code> (cm²), <code>mass</code> (g),
+<code>Sen_Area</code>/<code>Pntl_Area</code> (senescent/potential area,
+cm²), <code>Elong_age</code> (days), <code>SLA</code> (specific leaf
+area, g/m²), <code>dropped</code> (yes/no), <code>state</code> (1 =
+growing), <code>GDD</code> and cumulative <code>Sum</code>.</p>
+<p><strong>G03 (soil grid nodes)</strong> —
+<code>Date_time</code>/<code>Date</code>, <code>X</code>/<code>Y</code>
+coordinates (cm), <code>hNew</code> (matric potential),
+<code>thNew</code> (water content), <code>Q</code> (nodal flux, cm/day),
+<code>NNO3</code>/<code>NNH4</code> (nitrate/ammonium concentration),
+<code>Temp</code> (soil temperature), <code>GasCon</code> (O₂ or CO₂
+concentration).</p>
+<p><strong>G04 (root information)</strong> —
+<code>Date_time</code>/<code>Date</code>, <code>X</code>/<code>Y</code>,
+<code>Node</code>, <code>RMassM</code>/<code>RMassY</code> (mature/young
+root mass, g/cm³), <code>RDenM</code>/<code>RDenY</code> (mature/young
+root length density, cm/cm³), <code>WaterSink</code>,
+<code>NitSink</code>, <code>GasSink</code> (per-node uptake rates),
+<code>Area</code> (area represented by the node).</p>
+<p><strong>G05 (seasonal water/ET balance, g/plant unless
+noted)</strong> — <code>PSoilEvap</code>/<code>ASoilEVap</code>
+(potential/actual soil evaporation), <code>PET_PEN</code> (Penman
+potential ET), <code>PE_T_int</code> (potential transpiration from leaf
+energy balance), <code>transp</code>, <code>CumRain</code>,
+<code>infil</code>/<code>FLuxAct</code> (infiltration/actual
+infiltration), <code>Runoff</code>, <code>cover</code> (% crop cover),
+<code>PSIM</code> (average soil water potential, bars), plus seasonal
+cumulative versions of soil evaporation, transpiration, rainfall, and
+infiltration (<code>SeasPSoEv</code>, <code>SeasASoEv</code>,
+<code>SeasPTran</code>, <code>SeasATran</code>, <code>SeasRain</code>,
+<code>SeasInfil</code>).</p>
+<p><strong>G06 (surface energy/radiation balance)</strong> —
+<code>Flux</code> (bottom-boundary water flux, g/plant/day),
+<code>SoilEA</code> (actual soil evaporation), <code>WattSM</code>
+(solar radiation, watts), <code>RNS</code>/<code>RNC</code> (radiation
+on soil/plant),
+<code>WATPOT</code>/<code>WATACT</code>/<code>WATRAT</code>,
+<code>UpwardLW</code> (upward longwave radiation), <code>Cloud</code>
+(cloud factor), <code>Shadow</code> (shadow cast across the row, cm),
+<code>PARInt</code>/<code>RADInt</code> (intercepted PAR / total soil
+radiation).</p>
+<p><strong>G07 (soil organic matter pools)</strong> —
+<code>Date_time</code>/<code>Date</code>, <code>X</code>/<code>Y</code>,
+<code>Humus_N</code>/<code>Humus_C</code>,
+<code>Litter_N</code>/<code>Litter_C</code>,
+<code>Manure_N</code>/<code>Manure_C</code> (all µg/g).</p>
+<h1 data-number="8" id="open-items-to-resolve-before-wide-release"><span class="header-section-number">8</span> Open items to resolve before wide
+release</h1>
+<p>These are points where the source files were ambiguous or where a
+value appears in more than one form. Grouped by who is best placed to
+give the authoritative answer.</p>
+<p><strong>Crop / plant side (Soo-Hyung):</strong></p>
+<ul>
+<li><code>StayGreen</code> default appears as both 3 and 4.5 across
+sources; <code>LM_min</code> as both 110 and 120. Which are the intended
+shipping defaults?</li>
+<li><code>gdd2mat</code> is marked “not currently used” — confirm that’s
+still true, so the guide can tell users whether to leave it blank.</li>
+<li><code>Isink</code>/<code>lsink</code> and
+<code>IUPW</code>/<code>lUpW</code>: capital-I vs. lowercase-l variants
+appear across the SQL schema and VBA. Confirm these are the same field
+(a font/typo artifact) and not distinct columns.</li>
+<li>The SQL schema for the cultivar table lists <code>Diffx</code>
+twice; the second is presumably <code>Diffz</code>. Confirm and correct
+in the database.</li>
+</ul>
+<p><strong>Soil / 2DSOIL side (Dennis):</strong></p>
+<ul>
+<li>Which soil-sheet columns does Rosetta populate automatically
+vs. which must the user always supply? (Drives the “Understanding the
+soil inputs” table.)</li>
+<li>Should the shipped default be <code>CreateSoilFiles</code> or
+<code>CreateSoilFiles_CO2</code>? This should match whatever the default
+distributed model executable expects for gas transport.</li>
+<li>Which biogeochemistry rate constants, if any, should a non-expert
+user ever change?</li>
+<li>Expected reference values (peak LAI, biomass, yield) for a bundled
+example, for the worked-example checkpoint.</li>
+</ul>
+<p><strong>Runtime / packaging (both):</strong></p>
+<ul>
+<li>Exact Intel Fortran, .NET Framework, and Visual C++ redistributable
+versions required on a clean machine (see System requirements).</li>
+<li>Whether the model executable prints console messages on
+success/failure (see “Does the model print anything?”).</li>
+<li>Settling on one canonical executable name
+(<code>2dmaizsim.exe</code> vs. <code>2dsoil.exe</code>) for the
+distributed build, to remove that ambiguity from the guide.</li>
+</ul>
+<h1 data-number="9" id="getting-help"><span class="header-section-number">9</span> Getting help</h1>
+<p>Questions and bug reports are best routed by which part of the
+coupled model they concern:</p>
+<ul>
+<li><strong>Maize crop model</strong> — phenology, canopy and leaf
+development, photosynthesis, carbon allocation, root growth,
+variety/cultivar files, and the G01/G02 plant outputs → Soo-Hyung Kim
+(University of Washington).</li>
+<li><strong>2DSOIL / soil side</strong> — soil water, heat, gas, and
+solute transport; grid generation
+(<code>CreateSoilFiles</code>/<code>GridGen</code>); van Genuchten and
+Rosetta soil hydraulic parameters; 2DSOIL convergence, mass-balance, or
+stability errors; and the G03–G07 soil outputs → Dr. Dennis Timlin
+(USDA-ARS, Beltsville).</li>
+<li><strong>ExcelInterface itself</strong> — the workbook, VBA macros,
+and file generation → <strong>[decide maintainer contact / preferred
+channel]</strong>.</li>
+</ul>
+<p>For version-specific bugs, note the workbook version (V6/V8/V9) and
+model executable build, and file issues on the relevant GitHub
+repository where possible: <strong>[confirm whether GitHub issues is the
+intended public channel, or direct email]</strong>.</p>
+<h1 data-number="10" id="how-to-cite"><span class="header-section-number">10</span> How to cite</h1>
+<p><strong>[Fill in preferred citations before release]</strong> — at
+minimum, list the primary MaizSim publication, the 2DSOIL reference, and
+any DOI or recommended citation for the model version being distributed,
+so users can cite the model correctly in publications.</p>
+<h1 data-number="11" id="references"><span class="header-section-number">11</span> References</h1>
+<ul>
+<li>ExcelInterface repo: <a href="https://github.com/USDA-ARS-ACSL/ExcelInterface" class="uri">https://github.com/USDA-ARS-ACSL/ExcelInterface</a></li>
+<li>MaizSim core repo: <a href="https://github.com/USDA-ARS-ACSL/MAIZSIM" class="uri">https://github.com/USDA-ARS-ACSL/MAIZSIM</a></li>
+<li>CreateSoilFiles repo: <a href="https://github.com/USDA-ARS-ACSL/CreateSoilFiles" class="uri">https://github.com/USDA-ARS-ACSL/CreateSoilFiles</a></li>
+<li>Related tool: <strong>CLASSIM_Desktop</strong>, a Python-based GUI
+covering the same crop-model family (MaizSim/2DSOIL plus SpudSim,
+GlyCim, GossYm, RyeSim) — <a href="https://github.com/USDA-ARS-ACSL/CLASSIM_Desktop" class="uri">https://github.com/USDA-ARS-ACSL/CLASSIM_Desktop</a>. Uses
+its own database format
+(<code>crop.db</code>/<code>cropOutput.db</code>) rather than the
+workbook described here.</li>
+</ul>
+</body>
+</html>

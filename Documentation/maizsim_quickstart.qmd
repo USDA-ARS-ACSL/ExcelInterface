@@ -1,0 +1,92 @@
+---
+title: "MaizSim + ExcelInterface — one-page quick start"
+subtitle: "Condensed reference. See the full guide for detail, troubleshooting, and variable definitions."
+author: "Soo-Hyung Kim"
+date: today
+format:
+  html:
+    toc: false
+    number-sections: false
+---
+
+## What you're running
+
+MaizSim = a maize crop model coupled to the **2DSOIL** soil transport model. Three programs, all Windows: **ExcelInterface** (generates input files), **CreateSoilFiles.exe** (builds the soil grid via Rosetta), and the **model executable** (`2dmaizsim.exe` or `2dsoil.exe`).
+
+## Before you start (once per machine)
+
+- Windows 10/11 + **desktop** Excel (not Excel Online).
+- Install runtime redistributables: **Intel Fortran**, **.NET Framework**, **Visual C++** *(confirm versions)*. Missing these is the #1 cause of "double-click, nothing happens."
+- Unzip the ExcelInterface package (keep `CreateSoilFiles.exe`, `GridGen.dll`, `Rosetta.exe` together; unzip `Models.zip`).
+- Excel: enable the **Developer** tab and **macros** (Trust Center). If the workbook is blocked: right-click file → Properties → **Unblock**.
+
+## Two rules that break everything if ignored
+
+1. **Open the tool workbook from its own folder in File Explorer** — never from a shortcut, a mapped/substituted drive, or Excel's Recent Files. The macros resolve their working directory from the file's location; open it elsewhere and the Shell steps fail silently.
+2. **Only cells B1:B6 of the Interface sheet are read.** Extra project blocks stacked below are inert reference copies, not a menu. To switch projects, **overwrite B1:B6** with that project's six paths (don't insert rows).
+
+## The six Interface paths (B1:B6)
+
+| Cell | Field | Points to |
+|---|---|---|
+| B1 | Input excel file | your project data workbook (`.xlsx`) |
+| B2 | Root path | where each simulation's subfolder is written |
+| B3 | MaizsimPath | folder with the model executable + DLL |
+| B4 | CreateSoils | folder with `CreateSoilFiles.exe` |
+| B5 | ExcelInterface | folder with the tool workbook |
+| B6 | Weather CSV File Folder | folder with your weather CSV(s) |
+
+## The three steps
+
+**Part 1 — Prepare scenarios (Excel).** In the project data workbook, put **one row per simulation** on the Description sheet (unique `ID`, its own `path`; share weather/soil/variety via ID links). Then on the Interface sheet click **Select IDs and run macros** → select IDs → confirm. This writes one folder of input files per simulation, each with a `grid1.bat`.
+
+**Part 2 — Build soil grids.** Run each folder's `grid1.bat`, or all at once from the project root:
+
+```bat
+for /R "D:\MAIZSIM07\YourProject" %%g in (.) do (
+    pushd %%g
+    grid1.bat
+    popd
+)
+```
+
+**Part 3 — Run the model.** One run:
+
+```bat
+D:\MAIZSIM07\BaseFolderForSims> 2dmaizsim.exe .\Sim1\runsim1.dat
+```
+
+Many runs — one line each in a `.bat`, or loop:
+
+```bat
+for /R "D:\MAIZSIM07\BaseFolderForSims" %%d in (.) do (
+    if exist "%%d\run*.dat" (
+        pushd %%d
+        for %%f in (run*.dat) do "D:\MAIZSIM07\Models\2dmaizsim.exe" "%%f"
+        popd
+    )
+)
+```
+
+## Check it worked
+
+Each simulation folder should hold **`.g01`–`.g07`** files. Open `.g01`: expect a header plus many rows through the season, LAI rising to ~3–5 then declining, biomass accumulating, no all-zero / `NaN` / `-999` rows.
+
+- Header-only or stops early → model crashed mid-run (often soil-side; see full guide).
+- No `.g0x` files → executable never ran (missing runtime, or workbook opened from wrong folder).
+- Unbounded / negative values → bad input or units mismatch.
+
+**First time on a machine, run a bundled example project first** to confirm the whole chain works before using your own data.
+
+## Two data gotchas
+
+- **Weather CSV:** all column headers must be present (blanks OK for missing data). Make the first two `rain` values and first `Srad` value tiny non-zero floats (e.g. `0.0001`), not `0` — a literal `0` makes the importer treat the whole column as integers.
+- **Soil inputs:** normally you supply **texture (sand/silt/clay) + bulk density** and let **Rosetta** derive the hydraulic parameters; leave biogeochemistry rate constants at defaults unless you know otherwise.
+
+## Where the outputs come from
+
+`.g01` plant · `.g02` leaf detail · `.g03` soil water/temp/solute at grid nodes · `.g04` roots · `.g05` seasonal water/ET balance · `.g06` surface energy/radiation · `.g07` soil organic matter.
+
+## Who to ask
+
+Crop/plant (phenology, canopy, photosynthesis, allocation, variety files, G01/G02) → **Soo-Hyung Kim**. Soil/2DSOIL (water/heat/gas/solute transport, grid generation, van Genuchten/Rosetta, convergence errors, G03–G07) → **Dennis Timlin**.

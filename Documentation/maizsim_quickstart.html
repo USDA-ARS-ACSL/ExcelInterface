@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Soo-Hyung Kim" />
+  <title>MaizSim + ExcelInterface ��� one-page quick start</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+max-width: 900px;
+margin: 2rem auto;
+padding: 0 1.5rem;
+line-height: 1.6;
+color: #1a1a1a;
+}
+h1, h2, h3 { line-height: 1.3; }
+h1 { border-bottom: 2px solid #eee; padding-bottom: 0.3em; }
+h2 { border-bottom: 1px solid #eee; padding-bottom: 0.2em; margin-top: 2em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
+th { background: #f6f6f6; }
+code { background: #f4f4f4; padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.9em; }
+pre { background: #f4f4f4; padding: 1em; border-radius: 5px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote, .callout-note, .callout-tip {
+border-left: 4px solid #4a90d9;
+background: #f0f6fc;
+padding: 0.8em 1.2em;
+margin: 1.2em 0;
+border-radius: 3px;
+}
+#TOC { background: #fafafa; border: 1px solid #eee; padding: 1em 1.5em; border-radius: 5px; margin-bottom: 2em; }
+a { color: #2563eb; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MaizSim + ExcelInterface ��� one-page quick start</h1>
+<p class="subtitle">Condensed reference. See the full guide for detail,
+troubleshooting, and variable definitions.</p>
+<p class="author">Soo-Hyung Kim</p>
+<p class="date">today</p>
+</header>
+<h2 id="what-youre-running">What you’re running</h2>
+<p>MaizSim = a maize crop model coupled to the <strong>2DSOIL</strong>
+soil transport model. Three programs, all Windows:
+<strong>ExcelInterface</strong> (generates input files),
+<strong>CreateSoilFiles.exe</strong> (builds the soil grid via Rosetta),
+and the <strong>model executable</strong> (<code>2dmaizsim.exe</code> or
+<code>2dsoil.exe</code>).</p>
+<h2 id="before-you-start-once-per-machine">Before you start (once per
+machine)</h2>
+<ul>
+<li>Windows 10/11 + <strong>desktop</strong> Excel (not Excel
+Online).</li>
+<li>Install runtime redistributables: <strong>Intel Fortran</strong>,
+<strong>.NET Framework</strong>, <strong>Visual C++</strong>
+<em>(confirm versions)</em>. Missing these is the #1 cause of
+“double-click, nothing happens.”</li>
+<li>Unzip the ExcelInterface package (keep
+<code>CreateSoilFiles.exe</code>, <code>GridGen.dll</code>,
+<code>Rosetta.exe</code> together; unzip <code>Models.zip</code>).</li>
+<li>Excel: enable the <strong>Developer</strong> tab and
+<strong>macros</strong> (Trust Center). If the workbook is blocked:
+right-click file → Properties → <strong>Unblock</strong>.</li>
+</ul>
+<h2 id="two-rules-that-break-everything-if-ignored">Two rules that break
+everything if ignored</h2>
+<ol type="1">
+<li><strong>Open the tool workbook from its own folder in File
+Explorer</strong> — never from a shortcut, a mapped/substituted drive,
+or Excel’s Recent Files. The macros resolve their working directory from
+the file’s location; open it elsewhere and the Shell steps fail
+silently.</li>
+<li><strong>Only cells B1:B6 of the Interface sheet are read.</strong>
+Extra project blocks stacked below are inert reference copies, not a
+menu. To switch projects, <strong>overwrite B1:B6</strong> with that
+project’s six paths (don’t insert rows).</li>
+</ol>
+<h2 id="the-six-interface-paths-b1b6">The six Interface paths
+(B1:B6)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Cell</th>
+<th>Field</th>
+<th>Points to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td>Input excel file</td>
+<td>your project data workbook (<code>.xlsx</code>)</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td>Root path</td>
+<td>where each simulation’s subfolder is written</td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td>MaizsimPath</td>
+<td>folder with the model executable + DLL</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td>CreateSoils</td>
+<td>folder with <code>CreateSoilFiles.exe</code></td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td>ExcelInterface</td>
+<td>folder with the tool workbook</td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td>Weather CSV File Folder</td>
+<td>folder with your weather CSV(s)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-steps">The three steps</h2>
+<p><strong>Part 1 — Prepare scenarios (Excel).</strong> In the project
+data workbook, put <strong>one row per simulation</strong> on the
+Description sheet (unique <code>ID</code>, its own <code>path</code>;
+share weather/soil/variety via ID links). Then on the Interface sheet
+click <strong>Select IDs and run macros</strong> → select IDs → confirm.
+This writes one folder of input files per simulation, each with a
+<code>grid1.bat</code>.</p>
+<p><strong>Part 2 — Build soil grids.</strong> Run each folder’s
+<code>grid1.bat</code>, or all at once from the project root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="at">/R</span> <span class="st">&quot;D:\MAIZSIM07\YourProject&quot;</span> <span class="va">%%g</span> <span class="kw">in</span> <span class="kw">(</span>.<span class="kw">)</span> <span class="kw">do</span> <span class="kw">(</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">pushd</span> <span class="sc">%%</span><span class="va">g</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    grid1.bat</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">popd</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<p><strong>Part 3 — Run the model.</strong> One run:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>D:\MAIZSIM07\BaseFolderForSims<span class="kw">&gt;</span> 2dmaizsim.exe .\Sim1\runsim1.dat</span></code></pre></div>
+<p>Many runs — one line each in a <code>.bat</code>, or loop:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bat"><code class="sourceCode dosbat"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="at">/R</span> <span class="st">&quot;D:\MAIZSIM07\BaseFolderForSims&quot;</span> <span class="va">%%d</span> <span class="kw">in</span> <span class="kw">(</span>.<span class="kw">)</span> <span class="kw">do</span> <span class="kw">(</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="at">exist</span> <span class="st">&quot;</span><span class="sc">%%</span><span class="va">d</span><span class="st">\run*.dat&quot;</span> <span class="kw">(</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">pushd</span> <span class="sc">%%</span><span class="va">d</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="va">%%f</span> <span class="kw">in</span> <span class="kw">(</span>run*.dat<span class="kw">)</span> <span class="kw">do</span> <span class="st">&quot;D:\MAIZSIM07\Models\2dmaizsim.exe&quot;</span> <span class="st">&quot;</span><span class="sc">%%</span><span class="va">f</span><span class="st">&quot;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">popd</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<h2 id="check-it-worked">Check it worked</h2>
+<p>Each simulation folder should hold
+<strong><code>.g01</code>–<code>.g07</code></strong> files. Open
+<code>.g01</code>: expect a header plus many rows through the season,
+LAI rising to ~3–5 then declining, biomass accumulating, no all-zero /
+<code>NaN</code> / <code>-999</code> rows.</p>
+<ul>
+<li>Header-only or stops early → model crashed mid-run (often soil-side;
+see full guide).</li>
+<li>No <code>.g0x</code> files → executable never ran (missing runtime,
+or workbook opened from wrong folder).</li>
+<li>Unbounded / negative values → bad input or units mismatch.</li>
+</ul>
+<p><strong>First time on a machine, run a bundled example project
+first</strong> to confirm the whole chain works before using your own
+data.</p>
+<h2 id="two-data-gotchas">Two data gotchas</h2>
+<ul>
+<li><strong>Weather CSV:</strong> all column headers must be present
+(blanks OK for missing data). Make the first two <code>rain</code>
+values and first <code>Srad</code> value tiny non-zero floats
+(e.g. <code>0.0001</code>), not <code>0</code> — a literal
+<code>0</code> makes the importer treat the whole column as
+integers.</li>
+<li><strong>Soil inputs:</strong> normally you supply <strong>texture
+(sand/silt/clay) + bulk density</strong> and let
+<strong>Rosetta</strong> derive the hydraulic parameters; leave
+biogeochemistry rate constants at defaults unless you know
+otherwise.</li>
+</ul>
+<h2 id="where-the-outputs-come-from">Where the outputs come from</h2>
+<p><code>.g01</code> plant · <code>.g02</code> leaf detail ·
+<code>.g03</code> soil water/temp/solute at grid nodes ·
+<code>.g04</code> roots · <code>.g05</code> seasonal water/ET balance ·
+<code>.g06</code> surface energy/radiation · <code>.g07</code> soil
+organic matter.</p>
+<h2 id="who-to-ask">Who to ask</h2>
+<p>Crop/plant (phenology, canopy, photosynthesis, allocation, variety
+files, G01/G02) → <strong>Soo-Hyung Kim</strong>. Soil/2DSOIL
+(water/heat/gas/solute transport, grid generation, van
+Genuchten/Rosetta, convergence errors, G03–G07) → <strong>Dennis
+Timlin</strong>.</p>
+</body>
+</html>
