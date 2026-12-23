@@ -1,4 +1,4 @@
-d:\maizsim07\CreateSoils\CreateSoilFiles.exe "D:\MAIZSIM07\AgMipLowInputC_2\BEOU1401\BEOU1401.lyr" /GN BEOU1401 /SN BEOU1_SO
+Y:\ExcelInterface\CreateSoilFiles\CreateSoilFiles.exe "Y:\ExcelInterface\example input\AgMipLowInput\BEOU1401\BEOU1401.lyr" /GN BEOU1401 /SN BEOU1_SO
 del output
 del element_elm
 del grid_bnd

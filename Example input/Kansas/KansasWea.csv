@@ -1,5 +1,5 @@
-Dummy,ClimateID,WeatherID,jday,date,hour,srad,wind,RH,rain,tmax,tmin,temperature,CO2
-Ashland,Ashland,AshIrr,1,1/1/2005,1,0.0001,10,67.605,0.0001,,,6.111111111,
+Dummy,Climate_ID,Weather_ID,jday,date,hour,srad,wind,RH,rain,tmax,tmin,temperature,CO2
+Ashland,Ashland,AshIrr,1,1/1/2005,1,0.0001,10,67.605,0.0001,0.001,0.0001,6.111111111,
 Ashland,Ashland,AshDry,1,1/1/2005,1,0.0001,10,67.605,0.0001,,,6.111111111,
 Ashland,Ashland,AshIrr,1,1/1/2005,2,0,9,68.467,0,,,6.111111111,
 Ashland,Ashland,AshDry,1,1/1/2005,2,0,9,68.467,0,,,6.111111111,

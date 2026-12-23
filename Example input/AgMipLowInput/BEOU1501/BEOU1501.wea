@@ -1,5 +1,5 @@
 *** BEOU1501,  daily weather data
- JDay   Date       Rad      Temper    rain 
+ JDay   Date       Rad      TmpMax  TmpMin    rain   Wind   RH   CO2
  156          '06/05/2015'   17.3          32.4          27            0             8.527354839   54.69354839  
  157          '06/06/2015'   25            35.7          25.6          0             8.399612903   54.78387097  
  158          '06/07/2015'   23            37.5          27.6          0             8.311354839   55.16451613  

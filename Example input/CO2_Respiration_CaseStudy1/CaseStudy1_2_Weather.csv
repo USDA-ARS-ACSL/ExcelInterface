@@ -1,4 +1,4 @@
-climateID,weatherID,jday,date,Hour,Srad,wind,RH,rain,tmax,tmin,temperature,CO2,
+climate_ID,weather_ID,jday,date,Hour,Srad,wind,RH,rain,tmax,tmin,temperature,CO2,
 Mead,MeadNE2,158,6/7/2001,0,0.0001,7.74,100.0847402,0.0001,,,17.37,,
 Mead,MeadNE2,158,6/7/2001,1,0,8.892,100.0845819,0.0001,,,16.59,,
 Mead,MeadNE2,158,6/7/2001,2,0,7.74,100.0846551,0,,,16.23,,

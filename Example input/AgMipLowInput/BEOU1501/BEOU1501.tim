@@ -6,4 +6,4 @@ Output variables, 1 if true  Daily    Hourly
  Daily       Hourly   Weather data frequency. if daily enter 1   0; if hourly enter 0  1  
  1             0 
 RunToEnd  - if 1 model continues after crop maturity to end time in time file
-0
+ 0 

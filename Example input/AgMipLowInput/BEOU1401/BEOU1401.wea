@@ -1,5 +1,5 @@
 *** BEOU1401,  daily weather data
- JDay   Date       Rad      Temper    rain 
+ JDay   Date       Rad      TmpMax  TmpMin    rain   Wind   RH   CO2
  165          '06/14/2014'   22.7          32.7          26.1          0             8.306709677   55.64193548  
  166          '06/15/2014'   22.1          31.6          26.6          0             8.305548387   55.82580645  
  167          '06/16/2014'   26            34.1          23.6          10.7          8.328774194   55.97419355  
